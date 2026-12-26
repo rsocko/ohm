@@ -48,6 +48,10 @@ function buildHeaders(apiKey: string): HeadersInit {
 	return headers;
 }
 
+function redactSecret(message: string, secret: string): string {
+	return secret ? message.replaceAll(secret, '[redacted]') : message;
+}
+
 interface ModelEntry {
 	id?: string;
 	name?: string;
@@ -115,7 +119,10 @@ export async function testLlmConnection(overrides?: Partial<AiConfig>): Promise<
 		});
 		chatCompletionsAvailable = true;
 	} catch (error) {
-		chatMessage = error instanceof Error ? error.message : 'Chat completions test failed.';
+		chatMessage =
+			error instanceof Error
+				? redactSecret(error.message, apiKey)
+				: 'Chat completions test failed.';
 	}
 
 	// Test models endpoint
