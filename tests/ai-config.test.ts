@@ -9,7 +9,7 @@
  * module (with `vi.resetModules()`) to get an isolated, uncached instance.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { mkdtempSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -18,6 +18,8 @@ describe('ai-config openai-compatible provider', () => {
 	let originalCwd: string;
 	let originalCompatibleUrl: string | undefined;
 	let originalCompatibleModel: string | undefined;
+	let originalCompatibleApiKey: string | undefined;
+	let originalAskApiKey: string | undefined;
 	let originalLlmProvider: string | undefined;
 
 	beforeEach(() => {
@@ -27,9 +29,13 @@ describe('ai-config openai-compatible provider', () => {
 
 		originalCompatibleUrl = process.env.OPENAI_COMPATIBLE_URL;
 		originalCompatibleModel = process.env.OPENAI_COMPATIBLE_MODEL;
+		originalCompatibleApiKey = process.env.OPENAI_COMPATIBLE_API_KEY;
+		originalAskApiKey = process.env.ASK_API_KEY;
 		originalLlmProvider = process.env.LLM_PROVIDER;
 		delete process.env.OPENAI_COMPATIBLE_URL;
 		delete process.env.OPENAI_COMPATIBLE_MODEL;
+		delete process.env.OPENAI_COMPATIBLE_API_KEY;
+		delete process.env.ASK_API_KEY;
 		delete process.env.LLM_PROVIDER;
 
 		// ai-config.ts computes its config file path (and env defaults) at
@@ -47,6 +53,10 @@ describe('ai-config openai-compatible provider', () => {
 		else process.env.OPENAI_COMPATIBLE_URL = originalCompatibleUrl;
 		if (originalCompatibleModel === undefined) delete process.env.OPENAI_COMPATIBLE_MODEL;
 		else process.env.OPENAI_COMPATIBLE_MODEL = originalCompatibleModel;
+		if (originalCompatibleApiKey === undefined) delete process.env.OPENAI_COMPATIBLE_API_KEY;
+		else process.env.OPENAI_COMPATIBLE_API_KEY = originalCompatibleApiKey;
+		if (originalAskApiKey === undefined) delete process.env.ASK_API_KEY;
+		else process.env.ASK_API_KEY = originalAskApiKey;
 		if (originalLlmProvider === undefined) delete process.env.LLM_PROVIDER;
 		else process.env.LLM_PROVIDER = originalLlmProvider;
 	});
@@ -101,6 +111,75 @@ describe('ai-config openai-compatible provider', () => {
 		expect(backToOllama.llmProvider).toBe('ollama');
 		// Compatible-provider config is preserved (not wiped out) when switching away.
 		expect(backToOllama.compatibleUrl).toBe('http://bifrost:8080/v1');
+	});
+
+	it('preserves secrets when update actions are omitted or explicitly preserve them', async () => {
+		const { getAiConfig, saveAiConfig } = await import('$lib/server/ai-config');
+		const initial = await getAiConfig();
+
+		await saveAiConfig({
+			compatibleApiKeyAction: 'replace',
+			compatibleApiKeyValue: 'bifrost-virtual-key',
+			askApiKeyAction: 'replace',
+			askApiKeyValue: 'shortcut-key'
+		});
+		await saveAiConfig({ compatibleModel: 'gpt-4o', compatibleApiKeyAction: 'preserve' });
+
+		const saved = await getAiConfig();
+		expect(saved.compatibleApiKey).toBe('bifrost-virtual-key');
+		expect(saved.askApiKey).toBe('shortcut-key');
+		expect(saved.askApiKey).not.toBe(initial.askApiKey);
+	});
+
+	it('replaces, clears, and regenerates secrets only through explicit actions', async () => {
+		const { getAiConfig, saveAiConfig } = await import('$lib/server/ai-config');
+
+		await saveAiConfig({
+			compatibleApiKeyAction: 'replace',
+			compatibleApiKeyValue: 'bifrost-virtual-key',
+			askApiKeyAction: 'replace',
+			askApiKeyValue: 'shortcut-key'
+		});
+		const regenerated = await saveAiConfig({ askApiKeyAction: 'regenerate' });
+		expect(regenerated.askApiKey).toMatch(/^eca_[a-f0-9]{48}$/);
+		expect(regenerated.askApiKey).not.toBe('shortcut-key');
+
+		const cleared = await saveAiConfig({
+			compatibleApiKeyAction: 'clear',
+			askAuthRequired: false,
+			askApiKeyAction: 'clear'
+		});
+		expect(cleared.compatibleApiKey).toBe('');
+		expect(cleared.askApiKey).toBe('');
+
+		const persisted = JSON.parse(readFileSync(join(tmpDir, 'data', 'ai-config.json'), 'utf8'));
+		expect(persisted.compatibleApiKey).toBe('');
+		expect(persisted.askApiKey).toBe('');
+	});
+
+	it('rejects blank replacements and clearing a required ask key', async () => {
+		const { saveAiConfig } = await import('$lib/server/ai-config');
+
+		await expect(
+			saveAiConfig({ compatibleApiKeyAction: 'replace', compatibleApiKeyValue: '  ' })
+		).rejects.toThrow('replacement must not be blank');
+		await expect(saveAiConfig({ askApiKeyAction: 'clear' })).rejects.toThrow(
+			'cannot be cleared while API key authentication is required'
+		);
+	});
+
+	it('creates a safe view with configured-state indicators and no secret fields', async () => {
+		const { getAiConfig, saveAiConfig, toSafeAiConfig } = await import('$lib/server/ai-config');
+		await saveAiConfig({
+			compatibleApiKeyAction: 'replace',
+			compatibleApiKeyValue: 'bifrost-virtual-key'
+		});
+
+		const safe = toSafeAiConfig(await getAiConfig());
+		expect(safe.compatibleApiKeyConfigured).toBe(true);
+		expect(safe.askApiKeyConfigured).toBe(true);
+		expect(safe).not.toHaveProperty('compatibleApiKey');
+		expect(safe).not.toHaveProperty('askApiKey');
 	});
 
 	describe('legacy provider migration', () => {

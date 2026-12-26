@@ -9,15 +9,15 @@
 
 	type LlmProvider = 'ollama' | 'openai-compatible';
 
-	interface AiConfig {
+	interface SafeAiConfig {
 		enabled: boolean;
 		llmProvider: LlmProvider;
 		ollamaUrl: string;
 		ollamaModel: string;
 		compatibleUrl: string;
-		compatibleApiKey: string;
 		compatibleModel: string;
-		askApiKey: string;
+		compatibleApiKeyConfigured: boolean;
+		askApiKeyConfigured: boolean;
 		askAuthRequired: boolean;
 		updatedAt: string | null;
 	}
@@ -56,7 +56,7 @@
 		updatedAt: string | null;
 	}
 
-	let { data } = $props<{ data: { config: AiConfig; printerConfig: PrinterSettingsConfig } }>();
+	let { data } = $props<{ data: { printerConfig: PrinterSettingsConfig } }>();
 
 	// Per-home integration config: track which home's config is loaded
 	const currentHomeId = $derived(homeContext.selectedHomeId);
@@ -64,22 +64,80 @@
 		dataStore.homes.find(h => h.id === currentHomeId)?.fields?.Name || 'Default'
 	);
 
-	let llmProvider: LlmProvider = $state(untrack(() => data.config.llmProvider));
-	let ollamaUrl = $state(untrack(() => data.config.ollamaUrl));
-	let ollamaModel = $state(untrack(() => data.config.ollamaModel));
-	let compatibleUrl = $state(untrack(() => data.config.compatibleUrl));
-	let compatibleApiKey = $state(untrack(() => data.config.compatibleApiKey));
-	let compatibleModel = $state(untrack(() => data.config.compatibleModel));
-	let askApiKey = $state(untrack(() => data.config.askApiKey));
-	let askAuthRequired = $state(untrack(() => data.config.askAuthRequired));
-	let enabled = $state(untrack(() => data.config.enabled));
-	let updatedAt = $state(untrack(() => data.config.updatedAt));
+	let llmProvider: LlmProvider = $state('ollama');
+	let ollamaUrl = $state('');
+	let ollamaModel = $state('');
+	let compatibleUrl = $state('');
+	let compatibleApiKey = $state('');
+	let compatibleModel = $state('');
+	let askApiKey = $state('');
+	let askAuthRequired = $state(true);
+	let enabled = $state(false);
+	let updatedAt: string | null = $state(null);
+	let compatibleApiKeyConfigured = $state(false);
+	let askApiKeyConfigured = $state(false);
+	let clearCompatibleApiKey = $state(false);
+	let clearAskApiKey = $state(false);
+	let adminApiKey = $state('');
+	let aiConfigLoaded = $state(false);
+	let loadingAiConfig = $state(false);
 
 	let saving = $state(false);
 	let testing = $state(false);
 	let showCompatibleKey = $state(false);
 	let showShortcutKey = $state(false);
 	let status: ConnectionStatus | null = $state(null);
+
+	function aiAdminHeaders(includeContentType = false): HeadersInit {
+		return {
+			...(includeContentType ? { 'Content-Type': 'application/json' } : {}),
+			Authorization: `Bearer ${adminApiKey.trim()}`
+		};
+	}
+
+	function applySafeAiConfig(config: SafeAiConfig) {
+		enabled = config.enabled;
+		llmProvider = config.llmProvider;
+		ollamaUrl = config.ollamaUrl;
+		ollamaModel = config.ollamaModel;
+		compatibleUrl = config.compatibleUrl;
+		compatibleModel = config.compatibleModel;
+		compatibleApiKeyConfigured = config.compatibleApiKeyConfigured;
+		askApiKeyConfigured = config.askApiKeyConfigured;
+		askAuthRequired = config.askAuthRequired;
+		updatedAt = config.updatedAt;
+		compatibleApiKey = '';
+		askApiKey = '';
+		clearCompatibleApiKey = false;
+		clearAskApiKey = false;
+	}
+
+	async function loadAiConfig() {
+		if (!adminApiKey.trim()) {
+			toast.error('Enter the AI settings administrator key.');
+			return;
+		}
+
+		loadingAiConfig = true;
+		try {
+			const response = await fetch('/api/settings/ai', {
+				headers: aiAdminHeaders()
+			});
+			const result = await response.json();
+			if (!response.ok) {
+				throw new Error(result.error || 'Failed to load AI configuration.');
+			}
+
+			applySafeAiConfig(result as SafeAiConfig);
+			aiConfigLoaded = true;
+			status = null;
+		} catch (error) {
+			aiConfigLoaded = false;
+			toast.error(error instanceof Error ? error.message : 'Failed to load AI configuration.');
+		} finally {
+			loadingAiConfig = false;
+		}
+	}
 
 	// UniFi state
 	let unifiUrl = $state('');
@@ -626,36 +684,38 @@
 		try {
 			const response = await fetch('/api/settings/ai', {
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
+				headers: aiAdminHeaders(true),
 				body: JSON.stringify({
 					enabled,
 					llmProvider,
 					ollamaUrl,
 					ollamaModel,
 					compatibleUrl,
-					compatibleApiKey,
 					compatibleModel,
-					askApiKey,
 					askAuthRequired,
-					regenerateAskApiKey
+					compatibleApiKeyAction: clearCompatibleApiKey
+						? 'clear'
+						: compatibleApiKey.trim()
+							? 'replace'
+							: 'preserve',
+					compatibleApiKeyValue: compatibleApiKey,
+					askApiKeyAction: regenerateAskApiKey
+						? 'regenerate'
+						: clearAskApiKey
+							? 'clear'
+							: askApiKey.trim()
+								? 'replace'
+								: 'preserve',
+					askApiKeyValue: askApiKey
 				})
 			});
 
+			const result = await response.json();
 			if (!response.ok) {
-				throw new Error('Failed to save configuration.');
+				throw new Error(result.error || 'Failed to save configuration.');
 			}
 
-			const savedConfig = (await response.json()) as AiConfig;
-			enabled = savedConfig.enabled;
-			llmProvider = savedConfig.llmProvider;
-			ollamaUrl = savedConfig.ollamaUrl;
-			ollamaModel = savedConfig.ollamaModel;
-			compatibleUrl = savedConfig.compatibleUrl;
-			compatibleApiKey = savedConfig.compatibleApiKey;
-			compatibleModel = savedConfig.compatibleModel;
-			askApiKey = savedConfig.askApiKey;
-				askAuthRequired = savedConfig.askAuthRequired;
-				updatedAt = savedConfig.updatedAt;
+			applySafeAiConfig(result as SafeAiConfig);
 			toast.success(regenerateAskApiKey ? 'API key regenerated.' : 'AI configuration saved.');
 		} catch (error) {
 			toast.error(error instanceof Error ? error.message : 'Failed to save configuration.');
@@ -669,13 +729,13 @@
 		try {
 			const response = await fetch('/api/settings/ai/test', {
 				method: 'POST',
-				headers: { 'Content-Type': 'application/json' },
+				headers: aiAdminHeaders(true),
 				body: JSON.stringify({
 					llmProvider,
 					ollamaUrl,
 					ollamaModel,
 					compatibleUrl,
-					compatibleApiKey,
+					...(compatibleApiKey.trim() ? { compatibleApiKey } : {}),
 					compatibleModel
 				})
 			});
@@ -701,15 +761,6 @@
 			toast.error(status.message);
 		} finally {
 			testing = false;
-		}
-	}
-
-	async function copyShortcutKey() {
-		try {
-			await navigator.clipboard.writeText(askApiKey);
-			toast.success('Shortcut API key copied.');
-		} catch {
-			toast.error('Clipboard copy failed.');
 		}
 	}
 
@@ -857,9 +908,6 @@
 
 	onMount(() => {
 		void ensureLoaded();
-		if (hasConfig) {
-			void testConnection();
-		}
 		// Per-home configs (HA, UniFi, Solar) are loaded by the $effect watching currentHomeId
 	});
 </script>
@@ -893,10 +941,39 @@
 	<header class="space-y-2">
 		<h2 class="text-lg font-bold text-white" style="text-wrap: balance">AI Configuration</h2>
 		<p class="text-sm text-slate-400" style="text-wrap: pretty">
-			Configure your LLM backend and the API key your Siri Shortcut should send to <code class="text-slate-300">/api/ask</code>.
+			Administrator authentication is required to view or change AI settings. Stored credentials are never returned to the browser.
 		</p>
 	</header>
 
+	<section class="rounded-2xl border border-slate-700/60 bg-slate-800/50 p-4 shadow-[0_16px_48px_rgba(15,23,42,0.28)] space-y-3">
+		<label class="block text-xs font-semibold uppercase tracking-wider text-slate-400" for="ai-admin-key">
+			AI settings administrator key
+		</label>
+		<div class="flex flex-col gap-2 sm:flex-row">
+			<input
+				id="ai-admin-key"
+				type="password"
+				bind:value={adminApiKey}
+				autocomplete="current-password"
+				placeholder="Enter AI_SETTINGS_ADMIN_KEY"
+				class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900/85 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none transition-colors"
+				onkeydown={(event) => { if (event.key === 'Enter') void loadAiConfig(); }}
+			/>
+			<button
+				type="button"
+				onclick={() => void loadAiConfig()}
+				disabled={loadingAiConfig || !adminApiKey.trim()}
+				class="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-500 active:scale-[0.96] disabled:opacity-60"
+			>
+				{loadingAiConfig ? 'Authenticating…' : aiConfigLoaded ? 'Reload settings' : 'Unlock settings'}
+			</button>
+		</div>
+		<p class="text-xs text-slate-500">
+			The key is kept only in this page's memory and is sent as a bearer credential for AI settings requests.
+		</p>
+	</section>
+
+	<fieldset disabled={!aiConfigLoaded} class={!aiConfigLoaded ? 'opacity-50' : ''}>
 	<section class="rounded-2xl border border-slate-700/60 bg-slate-800/50 p-4 shadow-[0_16px_48px_rgba(15,23,42,0.28)] space-y-4">
 		<div class="flex items-center justify-between gap-3 rounded-xl border border-slate-700/50 bg-slate-900/45 p-3">
 			<div>
@@ -983,15 +1060,21 @@
 			</div>
 
 			<div class="space-y-2">
-				<label class="block text-xs font-semibold uppercase tracking-wider text-slate-400" for="compatible-key">
-					API Key <span class="normal-case text-slate-500">(optional)</span>
-				</label>
+				<div class="flex items-center justify-between gap-3">
+					<label class="block text-xs font-semibold uppercase tracking-wider text-slate-400" for="compatible-key">
+						API Key <span class="normal-case text-slate-500">(optional)</span>
+					</label>
+					<span class="text-xs {compatibleApiKeyConfigured ? 'text-emerald-300' : 'text-slate-500'}">
+						{compatibleApiKeyConfigured ? 'Configured' : 'Not configured'}
+					</span>
+				</div>
 				<div class="relative">
 					<input
 						id="compatible-key"
 						type={showCompatibleKey ? 'text' : 'password'}
 						bind:value={compatibleApiKey}
-						placeholder="sk-... (leave blank if the endpoint manages its own auth)"
+						disabled={clearCompatibleApiKey}
+						placeholder={compatibleApiKeyConfigured ? 'Leave blank to preserve existing key' : 'Enter a key to configure one'}
 						class="w-full rounded-xl border border-slate-700 bg-slate-900/85 px-4 py-3 pr-12 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none transition-colors"
 					/>
 					<button
@@ -1003,6 +1086,10 @@
 						<Icon icon={showCompatibleKey ? 'mdi:eye-off-outline' : 'mdi:eye-outline'} width={18} />
 					</button>
 				</div>
+				<label class="flex items-center gap-2 text-xs text-slate-400">
+					<input type="checkbox" bind:checked={clearCompatibleApiKey} />
+					Clear the stored compatible API key when saving
+				</label>
 			</div>
 
 			<div class="space-y-2">
@@ -1044,20 +1131,17 @@
 				<label class="block text-xs font-semibold uppercase tracking-wider text-slate-400" for="ask-api-key">
 					Shortcut API Key
 				</label>
-				<button
-					type="button"
-					onclick={copyShortcutKey}
-					class="inline-flex min-h-[40px] items-center gap-1 rounded-lg px-2.5 text-xs text-slate-400 transition-colors hover:bg-slate-800 hover:text-white active:scale-[0.96]"
-				>
-					<Icon icon="mdi:content-copy" width={14} />
-					Copy
-				</button>
+				<span class="text-xs {askApiKeyConfigured ? 'text-emerald-300' : 'text-slate-500'}">
+					{askApiKeyConfigured ? 'Configured' : 'Not configured'}
+				</span>
 			</div>
 			<div class="relative">
 				<input
 					id="ask-api-key"
 					type={showShortcutKey ? 'text' : 'password'}
 					bind:value={askApiKey}
+					disabled={clearAskApiKey}
+					placeholder={askApiKeyConfigured ? 'Leave blank to preserve existing key' : 'Enter a new shortcut key'}
 					class="w-full rounded-xl border border-slate-700 bg-slate-900/85 px-4 py-3 pr-12 text-sm text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none transition-colors"
 				/>
 				<button
@@ -1069,8 +1153,12 @@
 					<Icon icon={showShortcutKey ? 'mdi:eye-off-outline' : 'mdi:eye-outline'} width={18} />
 				</button>
 			</div>
+			<label class="flex items-center gap-2 text-xs text-slate-400">
+				<input type="checkbox" bind:checked={clearAskApiKey} />
+				Clear the stored shortcut key when saving
+			</label>
 			<p class="text-xs text-slate-500" style="text-wrap: pretty">
-				Send this as either <code class="text-slate-300">Authorization: Bearer &lt;key&gt;</code> or <code class="text-slate-300">x-api-key</code>.
+				Enter a new value to replace the stored key. Blank preserves it. Regeneration rotates it server-side without disclosing the new value.
 			</p>
 		</div>
 
@@ -1176,6 +1264,7 @@
 			</div>
 		{/if}
 	</section>
+	</fieldset>
 
 	{/if}
 

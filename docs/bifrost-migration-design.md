@@ -24,6 +24,10 @@ codebase to one specific gateway product and meant maintaining N near-identical
 provider branches going forward. The generic shape covers Bifrost (the
 recommended/documented default) and any other compatible endpoint without new
 code for each one.
+- Production clients authenticate to Bifrost with a dedicated, least-privilege
+virtual key in `OPENAI_COMPATIBLE_API_KEY`. Ohm never returns that key from
+the AI settings API or SSR data. AI settings reads, writes, and connection
+tests require the separate `AI_SETTINGS_ADMIN_KEY` bearer credential.
 
 **What changed vs. the plan below:**
 - `LlmProvider` is `'ollama' | 'openai-compatible'` (not a 4-way union). Legacy

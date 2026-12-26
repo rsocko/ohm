@@ -56,12 +56,35 @@ demo mode). See the comments in `.env.example` for each variable:
 
 - **NocoDB** — the electrical topology data store (panels/circuits/areas/loads)
 - **LLM provider** — `LLM_PROVIDER=ollama|openai-compatible` (the latter covers Bifrost, OpenAI, Open-WebUI, LiteLLM, OpenRouter, etc.), for the AI chat assistant
+- **AI settings administration** — `AI_SETTINGS_ADMIN_KEY` protects the AI settings API, connection tests, and settings UI; it must be set before those controls can be used
 - **Home Assistant** — energy/solar sensor data
 - **UniFi Network** — device discovery
 - **Utility rate** — used for cost estimates in the UI
 
 None of these values are required to build, type-check, or run the default
 test suite.
+
+### Secure AI and Bifrost production setup
+
+AI settings endpoints fail closed unless `AI_SETTINGS_ADMIN_KEY` is set. Send
+that value as `Authorization: Bearer <key>` (or `x-admin-api-key`) to
+`GET/POST /api/settings/ai` and `POST /api/settings/ai/test`. Responses expose
+only `compatibleApiKeyConfigured` and `askApiKeyConfigured`; stored secrets are
+never returned in API responses or server-rendered page data.
+
+For Bifrost, use `LLM_PROVIDER=openai-compatible`,
+`OPENAI_COMPATIBLE_URL=http://bifrost:8080/v1` (or the deployment's HTTPS
+gateway URL), `OPENAI_COMPATIBLE_MODEL=<model>`, and a dedicated, least-privilege
+virtual key in `OPENAI_COMPATIBLE_API_KEY`. Never commit or log the admin,
+Bifrost, or `/api/ask` keys.
+
+Environment values bootstrap missing settings; they do not override an
+existing `data/ai-config.json`. To move a deployment with persisted Ollama
+settings to Bifrost, authenticate to the settings UI or API and explicitly
+save `llmProvider: "openai-compatible"`. Secret updates are action-based:
+`preserve` keeps the stored value, `replace` requires a new non-empty value,
+and `clear` removes it. The `/api/ask` key also supports `regenerate`, which
+rotates it server-side without returning the new value.
 
 ## Development
 

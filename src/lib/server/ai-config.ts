@@ -58,6 +58,21 @@ export interface AiConfig {
 	updatedAt: string | null;
 }
 
+export interface SafeAiConfig {
+	enabled: boolean;
+	llmProvider: LlmProvider;
+	ollamaUrl: string;
+	ollamaModel: string;
+	compatibleUrl: string;
+	compatibleModel: string;
+	compatibleApiKeyConfigured: boolean;
+	askApiKeyConfigured: boolean;
+	askAuthRequired: boolean;
+	updatedAt: string | null;
+}
+
+export type SecretUpdateAction = 'preserve' | 'replace' | 'clear';
+
 /**
  * Normalize a provider value read from disk/env, migrating legacy
  * 'openwebui'/'openai'/'bifrost' values to the generic 'openai-compatible'
@@ -169,7 +184,10 @@ function resolveConfig(fileConfig: AiConfigFile): AiConfig {
 		compatibleUrl: normalizeUrl(fileConfig.compatibleUrl ?? legacy.url ?? DEFAULT_COMPATIBLE_URL),
 		compatibleApiKey: (fileConfig.compatibleApiKey ?? legacy.apiKey ?? DEFAULT_COMPATIBLE_API_KEY).trim(),
 		compatibleModel: (fileConfig.compatibleModel ?? legacy.model ?? DEFAULT_COMPATIBLE_MODEL).trim(),
-		askApiKey: (fileConfig.askApiKey || DEFAULT_ASK_API_KEY || generateAskApiKey()).trim(),
+		askApiKey:
+			typeof fileConfig.askApiKey === 'undefined'
+				? (DEFAULT_ASK_API_KEY || generateAskApiKey()).trim()
+				: fileConfig.askApiKey.trim(),
 		askAuthRequired: fileConfig.askAuthRequired !== false, // default true
 		updatedAt: fileConfig.updatedAt || null
 	};
@@ -191,7 +209,7 @@ export async function getAiConfig(): Promise<AiConfig> {
 		!fileConfig.ollamaUrl ||
 		typeof fileConfig.compatibleUrl === 'undefined' ||
 		!fileConfig.compatibleModel ||
-		!fileConfig.askApiKey;
+		typeof fileConfig.askApiKey === 'undefined';
 
 	if (needsBootstrap) {
 		const bootstrappedConfig: AiConfig = {
@@ -209,10 +227,68 @@ export async function getAiConfig(): Promise<AiConfig> {
 	return resolvedConfig;
 }
 
+export function toSafeAiConfig(config: AiConfig): SafeAiConfig {
+	return {
+		enabled: config.enabled,
+		llmProvider: config.llmProvider,
+		ollamaUrl: config.ollamaUrl,
+		ollamaModel: config.ollamaModel,
+		compatibleUrl: config.compatibleUrl,
+		compatibleModel: config.compatibleModel,
+		compatibleApiKeyConfigured: Boolean(config.compatibleApiKey),
+		askApiKeyConfigured: Boolean(config.askApiKey),
+		askAuthRequired: config.askAuthRequired,
+		updatedAt: config.updatedAt
+	};
+}
+
+function updateSecret(
+	currentValue: string,
+	action: SecretUpdateAction | undefined,
+	replacement: string | undefined,
+	label: string
+): string {
+	switch (action) {
+		case undefined:
+		case 'preserve':
+			return currentValue;
+		case 'clear':
+			return '';
+		case 'replace': {
+			const value = replacement?.trim() || '';
+			if (!value) {
+				throw new Error(`${label} replacement must not be blank.`);
+			}
+			return value;
+		}
+		default:
+			throw new Error(`Unsupported ${label} update action.`);
+	}
+}
+
 export async function saveAiConfig(
-	input: Partial<AiConfigFile> & { regenerateAskApiKey?: boolean }
+	input: Omit<Partial<AiConfigFile>, 'compatibleApiKey' | 'askApiKey'> & {
+		compatibleApiKeyAction?: SecretUpdateAction;
+		compatibleApiKeyValue?: string;
+		askApiKeyAction?: SecretUpdateAction | 'regenerate';
+		askApiKeyValue?: string;
+	}
 ): Promise<AiConfig> {
 	const currentConfig = await getAiConfig();
+	const askAuthRequired = input.askAuthRequired ?? currentConfig.askAuthRequired;
+	const askApiKey =
+		input.askApiKeyAction === 'regenerate'
+			? generateAskApiKey()
+			: updateSecret(
+					currentConfig.askApiKey,
+					input.askApiKeyAction,
+					input.askApiKeyValue,
+					'Ask API key'
+				);
+
+	if (askAuthRequired && !askApiKey) {
+		throw new Error('Ask API key cannot be cleared while API key authentication is required.');
+	}
 
 	const nextConfig: AiConfig = {
 		enabled: input.enabled ?? currentConfig.enabled,
@@ -220,12 +296,15 @@ export async function saveAiConfig(
 		ollamaUrl: normalizeUrl(input.ollamaUrl ?? currentConfig.ollamaUrl),
 		ollamaModel: (input.ollamaModel ?? currentConfig.ollamaModel).trim(),
 		compatibleUrl: normalizeUrl(input.compatibleUrl ?? currentConfig.compatibleUrl),
-		compatibleApiKey: (input.compatibleApiKey ?? currentConfig.compatibleApiKey).trim(),
+		compatibleApiKey: updateSecret(
+			currentConfig.compatibleApiKey,
+			input.compatibleApiKeyAction,
+			input.compatibleApiKeyValue,
+			'Compatible API key'
+		),
 		compatibleModel: (input.compatibleModel ?? currentConfig.compatibleModel).trim(),
-		askApiKey: input.regenerateAskApiKey
-			? generateAskApiKey()
-			: (input.askApiKey ?? currentConfig.askApiKey).trim() || generateAskApiKey(),
-		askAuthRequired: input.askAuthRequired ?? currentConfig.askAuthRequired,
+		askApiKey,
+		askAuthRequired,
 		updatedAt: new Date().toISOString()
 	};
 

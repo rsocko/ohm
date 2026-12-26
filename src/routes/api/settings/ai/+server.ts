@@ -1,39 +1,55 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAiConfig, saveAiConfig } from '$lib/server/ai-config';
-import type { LlmProvider } from '$lib/server/ai-config';
+import { getAiConfig, saveAiConfig, toSafeAiConfig } from '$lib/server/ai-config';
+import type { LlmProvider, SecretUpdateAction } from '$lib/server/ai-config';
+import { authorizeAiSettingsRequest } from '$lib/server/ai-settings-auth';
 
-export const GET: RequestHandler = async () => {
+export const GET: RequestHandler = async ({ request }) => {
+	const unauthorized = authorizeAiSettingsRequest(request);
+	if (unauthorized) return unauthorized;
+
 	const config = await getAiConfig();
-	return json(config);
+	return json(toSafeAiConfig(config));
 };
 
 export const POST: RequestHandler = async ({ request }) => {
+	const unauthorized = authorizeAiSettingsRequest(request);
+	if (unauthorized) return unauthorized;
+
 	const body = (await request.json()) as {
 		enabled?: boolean;
 		llmProvider?: LlmProvider;
 		ollamaUrl?: string;
 		ollamaModel?: string;
 		compatibleUrl?: string;
-		compatibleApiKey?: string;
 		compatibleModel?: string;
-		askApiKey?: string;
+		compatibleApiKeyAction?: SecretUpdateAction;
+		compatibleApiKeyValue?: string;
+		askApiKeyAction?: SecretUpdateAction | 'regenerate';
+		askApiKeyValue?: string;
 		askAuthRequired?: boolean;
-		regenerateAskApiKey?: boolean;
 	};
 
-	const config = await saveAiConfig({
-		enabled: body.enabled,
-		llmProvider: body.llmProvider,
-		ollamaUrl: body.ollamaUrl,
-		ollamaModel: body.ollamaModel,
-		compatibleUrl: body.compatibleUrl,
-		compatibleApiKey: body.compatibleApiKey,
-		compatibleModel: body.compatibleModel,
-		askApiKey: body.askApiKey,
-		askAuthRequired: body.askAuthRequired,
-		regenerateAskApiKey: body.regenerateAskApiKey
-	});
+	try {
+		const config = await saveAiConfig({
+			enabled: body.enabled,
+			llmProvider: body.llmProvider,
+			ollamaUrl: body.ollamaUrl,
+			ollamaModel: body.ollamaModel,
+			compatibleUrl: body.compatibleUrl,
+			compatibleModel: body.compatibleModel,
+			compatibleApiKeyAction: body.compatibleApiKeyAction,
+			compatibleApiKeyValue: body.compatibleApiKeyValue,
+			askApiKeyAction: body.askApiKeyAction,
+			askApiKeyValue: body.askApiKeyValue,
+			askAuthRequired: body.askAuthRequired
+		});
 
-	return json(config);
+		return json(toSafeAiConfig(config));
+	} catch (error) {
+		return json(
+			{ error: error instanceof Error ? error.message : 'Invalid AI configuration.' },
+			{ status: 400 }
+		);
+	}
 };

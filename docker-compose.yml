@@ -12,8 +12,10 @@ services:
       # OPENAI_COMPATIBLE_URL=...) that runs as a sibling container, use the
       # internal Docker network address (e.g. http://bifrost:8080/v1) rather
       # than an external hostname — this avoids Traefik/TLS overhead for
-      # container-to-container traffic. Ensure ohm and bifrost share a
-      # common Docker network.
+      # container-to-container traffic. Supply a dedicated Bifrost virtual key
+      # as OPENAI_COMPATIBLE_API_KEY and a separate strong
+      # AI_SETTINGS_ADMIN_KEY through .env/secrets. Ensure ohm and bifrost
+      # share a common Docker network.
     ports:
       - "3000:3000"
     volumes:
