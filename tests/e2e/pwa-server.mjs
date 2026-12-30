@@ -11,6 +11,9 @@ createServer((req, res) => {
 	} else if (url.pathname === '/api/image' && url.searchParams.get('path') === '__pwa_smoke') {
 		res.setHeader('content-type', 'image/svg+xml');
 		res.end('<svg xmlns="http://www.w3.org/2000/svg"></svg>');
+	} else if (url.pathname.startsWith('/api/')) {
+		res.setHeader('content-type', 'application/json');
+		res.end('{}');
 	} else {
 		handler(req, res);
 	}

@@ -1,7 +1,15 @@
 import { expect, test } from '@playwright/test';
 
 test('production PWA registers and caches the configured runtime routes', async ({ page, context }) => {
+	page.on('console', (message) => {
+		if (message.type() === 'error') console.error('Browser:', message.text());
+	});
+	page.on('pageerror', (error) => console.error('Browser:', error));
+	page.on('requestfailed', (request) => console.error('Request failed:', request.url(), request.failure()?.errorText));
 	await page.goto('/');
+	const workerResponse = await page.request.get('/sw.js');
+	expect(workerResponse.status()).toBe(200);
+	await expect.poll(() => page.evaluate(async () => !!(await navigator.serviceWorker.getRegistration()))).toBe(true);
 	await page.evaluate(() => navigator.serviceWorker.ready);
 	await page.reload();
 	await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
