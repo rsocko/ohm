@@ -10,5 +10,6 @@
 		"vite.config.ts",
 		"playwright.config.ts",
 		"tests"
-	]
+	],
+	"exclude": ["tests/e2e/pwa-server.mjs"]
 }

@@ -544,7 +544,7 @@
 		untrack(() => handleDeepLinkParams(url));
 	});
 
-	function handleDeepLinkParams(url: URL) {
+	function handleDeepLinkParams(url: typeof page.url) {
 		const urlParams = url.searchParams;
 
 		// ?view=floorplan
