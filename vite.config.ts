@@ -25,6 +25,7 @@ export default defineConfig({
 			generateSW: {
 				// This server-rendered app does not produce prerendered pages.
 				globStrict: false,
+				navigateFallback: null,
 				runtimeCaching: [
 					{
 						urlPattern: /\/api\/nocodb\?action=records/,
