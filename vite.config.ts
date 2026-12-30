@@ -1,15 +1,14 @@
-import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
-import { SvelteKitPWA } from '@vite-pwa/sveltekit';
+import { withPwa } from '@vite-pwa/sveltekit';
 import { defineConfig } from 'vite';
-import path from 'path';
+import svelteConfig from './svelte.config.js';
 
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		sveltekit(),
-		SvelteKitPWA({
+		withPwa(svelteConfig.kit, {
 			registerType: 'autoUpdate',
+			injectRegister: false,
 			manifest: {
 				name: 'Ωhm',
 				short_name: 'Ωhm',
@@ -23,7 +22,10 @@ export default defineConfig({
 					{ src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }
 				]
 			},
-			workbox: {
+			generateSW: {
+				// This server-rendered app does not produce prerendered pages.
+				globStrict: false,
+				navigateFallback: null,
 				runtimeCaching: [
 					{
 						urlPattern: /\/api\/nocodb\?action=records/,

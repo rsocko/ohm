@@ -52,5 +52,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Verify production PWA
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test --config playwright.pwa.config.ts
+
       - name: Build container
         run: docker build .
