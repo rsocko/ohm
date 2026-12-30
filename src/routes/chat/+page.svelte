@@ -10,7 +10,7 @@
 	import AskOhmIcon from '$lib/components/icons/AskOhmIcon.svelte';
 	import OhmLoader from '$lib/components/ui/OhmLoader.svelte';
 
-	let { data } = $props<{ data: { aiEnabled: boolean } }>();
+	let { data }: { data: { aiEnabled: boolean } } = $props();
 	let input = $state('');
 	let chatContainer: HTMLElement | undefined = $state(undefined);
 	let voiceListening = $state(false);
