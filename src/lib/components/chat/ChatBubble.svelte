@@ -4,9 +4,9 @@
 	 * Replaces the old MessageBubble with support for feedback, sources, tools, etc.
 	 */
 	import type { Snippet } from 'svelte';
-	import type { ChatMessage } from '$lib/types/chat';
+	import type { ChatMessage } from '#lib/types/chat.ts';
 	import Icon from '@iconify/svelte';
-	import { closeChat } from '$lib/stores/chat.svelte';
+	import { closeChat } from '#lib/stores/chat.svelte.ts';
 	import { marked } from 'marked';
 	import DataCard from './DataCard.svelte';
 	import ActionConfirmation from './ActionConfirmation.svelte';

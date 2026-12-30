@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getPrinterConfig, savePrinterConfig } from '$lib/server/printer-config';
+import { getPrinterConfig, savePrinterConfig } from '#lib/server/printer-config.ts';
 
 export const GET: RequestHandler = async () => {
 	const config = await getPrinterConfig();

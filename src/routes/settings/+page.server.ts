@@ -1,5 +1,5 @@
 import type { PageServerLoad } from './$types';
-import { getPrinterConfig } from '$lib/server/printer-config';
+import { getPrinterConfig } from '#lib/server/printer-config.ts';
 
 // AI settings are loaded client-side only after administrator authentication.
 export const load: PageServerLoad = async () => {

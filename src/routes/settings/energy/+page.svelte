@@ -1,8 +1,8 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
 	import { onMount } from 'svelte';
-	import EntityPicker from '$lib/components/energy/EntityPicker.svelte';
-	import type { HAEntity } from '$lib/types/energy';
+	import EntityPicker from '#lib/components/energy/EntityPicker.svelte';
+	import type { HAEntity } from '#lib/types/energy.ts';
 
 	interface MappableCircuit {
 		id: number;

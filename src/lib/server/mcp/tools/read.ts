@@ -6,8 +6,8 @@
 
 import type { ToolDefinition, ToolResponse } from '../types';
 import { getHomeContext } from '../types';
-import { db } from '$lib/server/db';
-import { findBestMatches } from '$lib/server/fuzzy-match';
+import { db } from '#lib/server/db/index.ts';
+import { findBestMatches } from '#lib/server/fuzzy-match.ts';
 
 export const whatIsOnCircuit: ToolDefinition = {
 	name: 'what_is_on_circuit',
@@ -254,7 +254,7 @@ export const searchElectrical: ToolDefinition = {
 
 		// Try semantic search first (more relevant results)
 		try {
-			const { semanticSearch } = await import('$lib/server/vector-store');
+			const { semanticSearch } = await import('#lib/server/vector-store.ts');
 			const semanticResults = await semanticSearch(query, { limit: 15 });
 
 			if (semanticResults.length > 0) {

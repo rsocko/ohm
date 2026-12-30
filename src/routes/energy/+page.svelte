@@ -1,12 +1,12 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
-	import CircuitRanking from '$lib/components/energy/CircuitRanking.svelte';
-	import EnergyFlowDiagram from '$lib/components/energy/EnergyFlowDiagram.svelte';
-	import EnergyInsights from '$lib/components/energy/EnergyInsights.svelte';
-	import EnergyOverviewChart from '$lib/components/energy/EnergyOverviewChart.svelte';
-	import TimeRangeSelector from '$lib/components/energy/TimeRangeSelector.svelte';
-	import { buildEnergyInsights } from '$lib/services/energy/insights';
-	import { homeContext } from '$lib/stores/home-context.svelte';
+	import CircuitRanking from '#lib/components/energy/CircuitRanking.svelte';
+	import EnergyFlowDiagram from '#lib/components/energy/EnergyFlowDiagram.svelte';
+	import EnergyInsights from '#lib/components/energy/EnergyInsights.svelte';
+	import EnergyOverviewChart from '#lib/components/energy/EnergyOverviewChart.svelte';
+	import TimeRangeSelector from '#lib/components/energy/TimeRangeSelector.svelte';
+	import { buildEnergyInsights } from '#lib/services/energy/insights.ts';
+	import { homeContext } from '#lib/stores/home-context.svelte.ts';
 	import type {
 		TimeRange,
 		LiveSSEData,
@@ -19,7 +19,7 @@
 		HistoricalSummary,
 		CircuitHistory,
 		HistoryPoint
-	} from '$lib/types/energy';
+	} from '#lib/types/energy.ts';
 	import { onMount } from 'svelte';
 
 	let { data } = $props();

@@ -6,8 +6,8 @@
 
 import type { ToolDefinition, ToolResponse, ToolResult, ToolError } from '../types';
 import { generateConfirmationId, getHomeContext } from '../types';
-import { db } from '$lib/server/db';
-import { inferEntityFromDescription, inferDeviceType, inferReceptacleType, resolveDirection } from '$lib/server/db/vocabulary';
+import { db } from '#lib/server/db/index.ts';
+import { inferEntityFromDescription, inferDeviceType, inferReceptacleType, resolveDirection } from '#lib/server/db/vocabulary.ts';
 
 export const createRoom: ToolDefinition = {
 	name: 'create_room',

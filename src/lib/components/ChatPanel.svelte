@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Icon from '@iconify/svelte';
-	import { chatState, initChat, sendMessage, clearMessages, toggleChat, closeChat } from '$lib/stores/chat.svelte';
+	import { chatState, initChat, sendMessage, clearMessages, toggleChat, closeChat } from '#lib/stores/chat.svelte.ts';
 	import {
 		ChatBubble,
 		ChatMessageList,

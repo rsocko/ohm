@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getAiConfig, saveAiConfig, toSafeAiConfig } from '$lib/server/ai-config';
-import type { LlmProvider, SecretUpdateAction } from '$lib/server/ai-config';
-import { authorizeAiSettingsRequest } from '$lib/server/ai-settings-auth';
+import { getAiConfig, saveAiConfig, toSafeAiConfig } from '#lib/server/ai-config.ts';
+import type { LlmProvider, SecretUpdateAction } from '#lib/server/ai-config.ts';
+import { authorizeAiSettingsRequest } from '#lib/server/ai-settings-auth.ts';
 
 export const GET: RequestHandler = async ({ request }) => {
 	const unauthorized = authorizeAiSettingsRequest(request);

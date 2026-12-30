@@ -4,9 +4,9 @@
  */
 
 import type { RequestHandler } from './$types';
-import { addSSEClient, getStatus } from '$lib/server/ha-websocket-bridge';
-import { checkConnection } from '$lib/server/ha-energy';
-import type { LiveSSEData } from '$lib/types/energy';
+import { addSSEClient, getStatus } from '#lib/server/ha-websocket-bridge.ts';
+import { checkConnection } from '#lib/server/ha-energy.ts';
+import type { LiveSSEData } from '#lib/types/energy.ts';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const homeId = url.searchParams.get('homeId') ? Number(url.searchParams.get('homeId')) : null;

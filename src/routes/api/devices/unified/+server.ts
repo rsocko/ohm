@@ -1,15 +1,15 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getClients, getDevices } from '$lib/server/unifi';
-import { getHADevices, getHAAreas } from '$lib/server/ha-devices';
-import { isConfigured as isHAConfigured } from '$lib/server/ha-transport';
-import { getUnifiConfig } from '$lib/server/unifi-config';
-import { listTables, getRecords } from '$lib/server/nocodb';
-import { inferDeviceCategory, resolveDeviceIcon } from '$lib/server/device-category';
-import { unifiCache, haCache } from '$lib/server/cache';
-import type { UnifiedDevice } from '$lib/types/unified';
+import { getClients, getDevices } from '#lib/server/unifi.ts';
+import { getHADevices, getHAAreas } from '#lib/server/ha-devices.ts';
+import { isConfigured as isHAConfigured } from '#lib/server/ha-transport.ts';
+import { getUnifiConfig } from '#lib/server/unifi-config.ts';
+import { listTables, getRecords } from '#lib/server/nocodb.ts';
+import { inferDeviceCategory, resolveDeviceIcon } from '#lib/server/device-category.ts';
+import { unifiCache, haCache } from '#lib/server/cache.ts';
+import type { UnifiedDevice } from '#lib/types/unified.ts';
 
-export type { UnifiedDevice } from '$lib/types/unified';
+export type { UnifiedDevice } from '#lib/types/unified.ts';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const homeId = url.searchParams.get('homeId') ? Number(url.searchParams.get('homeId')) : null;

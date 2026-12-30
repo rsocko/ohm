@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
-	import type { CircuitReading } from '$lib/types/energy';
+	import type { CircuitReading } from '#lib/types/energy.ts';
 
 	let { circuits, maxDisplay = 6 }: { circuits: CircuitReading[]; maxDisplay?: number } = $props();
 

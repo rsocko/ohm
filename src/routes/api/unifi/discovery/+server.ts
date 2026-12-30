@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getDevices, getClients, mapDeviceTypeToRole, inferPowerSource } from '$lib/server/unifi';
-import type { UnifiPort } from '$lib/server/unifi';
-import { listTables, getRecords, createRecord, replaceLinks } from '$lib/server/nocodb';
+import { getDevices, getClients, mapDeviceTypeToRole, inferPowerSource } from '#lib/server/unifi.ts';
+import type { UnifiPort } from '#lib/server/unifi.ts';
+import { listTables, getRecords, createRecord, replaceLinks } from '#lib/server/nocodb.ts';
 
 interface DiscoveryItem {
 	mac: string;
@@ -311,7 +311,7 @@ export const POST: RequestHandler = async ({ request }) => {
 
 		if (action === 'accept' && nocodb_id) {
 			// Accept suggested match: write MAC to existing record
-			const { updateRecord } = await import('$lib/server/nocodb');
+			const { updateRecord } = await import('#lib/server/nocodb.ts');
 			const updates: Record<string, unknown> = { Network_Match_Key: mac, 'Device Type': 'Networking' };
 			if (role) updates['Network_Role'] = role;
 			if (power_source) updates['Power_Source'] = power_source;

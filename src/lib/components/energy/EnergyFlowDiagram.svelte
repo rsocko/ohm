@@ -8,7 +8,7 @@
 	 *
 	 * Topology is data-driven: add nodes/edges to extend (battery, EV, etc.)
 	 */
-	import type { SolarReading } from '$lib/types/energy';
+	import type { SolarReading } from '#lib/types/energy.ts';
 
 	interface Props {
 		solar: SolarReading | null;

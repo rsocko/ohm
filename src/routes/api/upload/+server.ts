@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { uploadFile, getTableByName, createRecord, updateRecord } from '$lib/server/nocodb';
+import { uploadFile, getTableByName, createRecord, updateRecord } from '#lib/server/nocodb.ts';
 
 /**
  * POST /api/upload

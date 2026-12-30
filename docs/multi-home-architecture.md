@@ -19,7 +19,7 @@ The app has a "Home" selector on the homepage, but:
 
 ## Design: Global Home Context
 
-### 1. Shared Home Store (`$lib/stores/home-context.svelte.ts`)
+### 1. Shared Home Store (`#lib/stores/home-context.svelte.ts`)
 
 ```ts
 // Persisted to localStorage, shared across all pages

@@ -7,7 +7,7 @@
 import { env } from '$env/dynamic/private';
 import { haFetch, testConnection, subscribeToStates, type HAEntityState } from './ha-transport';
 import { getSolarConfig } from './solar-config';
-import type { HAEntity, EntityMapping, CircuitReading, SolarReading, TrendDirection } from '$lib/types/energy';
+import type { HAEntity, EntityMapping, CircuitReading, SolarReading, TrendDirection } from '#lib/types/energy.ts';
 
 // Energy-specific configuration (env-based; could move to a config file later)
 const HA_EMPORIA_PREFIX = env.HA_EMPORIA_PREFIX || 'sensor.emporia_vue_';

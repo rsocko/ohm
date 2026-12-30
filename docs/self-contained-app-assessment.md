@@ -310,7 +310,7 @@ All `+server.ts` API routes stop working in static mode. The data calls must be 
 
 ```
 Current: UI → fetch('/api/nocodb?action=records') → +server.ts → NocoDB
-Self-contained: UI → import { db } from '$lib/db' → SQLiteProvider → sql.js
+Self-contained: UI → import { db } from '#lib/db' → SQLiteProvider → sql.js
 ```
 
 **Effort:** 3-4 days to refactor the data flow. Many routes are thin wrappers around the DataProvider, so this is mostly plumbing.

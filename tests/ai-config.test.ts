@@ -62,7 +62,7 @@ describe('ai-config openai-compatible provider', () => {
 	});
 
 	it('defaults to ollama with a Bifrost-recommended fallback URL/model for the compatible fields', async () => {
-		const { getAiConfig } = await import('$lib/server/ai-config');
+		const { getAiConfig } = await import('#lib/server/ai-config.ts');
 		const config = await getAiConfig();
 
 		expect(config.llmProvider).toBe('ollama');
@@ -76,7 +76,7 @@ describe('ai-config openai-compatible provider', () => {
 		process.env.OPENAI_COMPATIBLE_MODEL = 'gpt-4o';
 		process.env.LLM_PROVIDER = 'openai-compatible';
 
-		const { getAiConfig } = await import('$lib/server/ai-config');
+		const { getAiConfig } = await import('#lib/server/ai-config.ts');
 		const config = await getAiConfig();
 
 		expect(config.llmProvider).toBe('openai-compatible');
@@ -85,7 +85,7 @@ describe('ai-config openai-compatible provider', () => {
 	});
 
 	it('saveAiConfig persists compatible fields, normalizing the URL', async () => {
-		const { saveAiConfig } = await import('$lib/server/ai-config');
+		const { saveAiConfig } = await import('#lib/server/ai-config.ts');
 
 		const saved = await saveAiConfig({
 			llmProvider: 'openai-compatible',
@@ -99,7 +99,7 @@ describe('ai-config openai-compatible provider', () => {
 	});
 
 	it('switching back to ollama after using the compatible provider still works', async () => {
-		const { saveAiConfig } = await import('$lib/server/ai-config');
+		const { saveAiConfig } = await import('#lib/server/ai-config.ts');
 
 		await saveAiConfig({
 			llmProvider: 'openai-compatible',
@@ -114,7 +114,7 @@ describe('ai-config openai-compatible provider', () => {
 	});
 
 	it('preserves secrets when update actions are omitted or explicitly preserve them', async () => {
-		const { getAiConfig, saveAiConfig } = await import('$lib/server/ai-config');
+		const { getAiConfig, saveAiConfig } = await import('#lib/server/ai-config.ts');
 		const initial = await getAiConfig();
 
 		await saveAiConfig({
@@ -132,7 +132,7 @@ describe('ai-config openai-compatible provider', () => {
 	});
 
 	it('replaces, clears, and regenerates secrets only through explicit actions', async () => {
-		const { getAiConfig, saveAiConfig } = await import('$lib/server/ai-config');
+		const { getAiConfig, saveAiConfig } = await import('#lib/server/ai-config.ts');
 
 		await saveAiConfig({
 			compatibleApiKeyAction: 'replace',
@@ -158,7 +158,7 @@ describe('ai-config openai-compatible provider', () => {
 	});
 
 	it('rejects blank replacements and clearing a required ask key', async () => {
-		const { saveAiConfig } = await import('$lib/server/ai-config');
+		const { saveAiConfig } = await import('#lib/server/ai-config.ts');
 
 		await expect(
 			saveAiConfig({ compatibleApiKeyAction: 'replace', compatibleApiKeyValue: '  ' })
@@ -169,7 +169,7 @@ describe('ai-config openai-compatible provider', () => {
 	});
 
 	it('creates a safe view with configured-state indicators and no secret fields', async () => {
-		const { getAiConfig, saveAiConfig, toSafeAiConfig } = await import('$lib/server/ai-config');
+		const { getAiConfig, saveAiConfig, toSafeAiConfig } = await import('#lib/server/ai-config.ts');
 		await saveAiConfig({
 			compatibleApiKeyAction: 'replace',
 			compatibleApiKeyValue: 'bifrost-virtual-key'
@@ -202,7 +202,7 @@ describe('ai-config openai-compatible provider', () => {
 				updatedAt: '2024-01-01T00:00:00.000Z'
 			});
 
-			const { getAiConfig } = await import('$lib/server/ai-config');
+			const { getAiConfig } = await import('#lib/server/ai-config.ts');
 			const config = await getAiConfig();
 
 			expect(config.llmProvider).toBe('openai-compatible');
@@ -224,7 +224,7 @@ describe('ai-config openai-compatible provider', () => {
 				updatedAt: '2024-01-01T00:00:00.000Z'
 			});
 
-			const { getAiConfig } = await import('$lib/server/ai-config');
+			const { getAiConfig } = await import('#lib/server/ai-config.ts');
 			const config = await getAiConfig();
 
 			expect(config.llmProvider).toBe('openai-compatible');
@@ -244,7 +244,7 @@ describe('ai-config openai-compatible provider', () => {
 				updatedAt: '2024-01-01T00:00:00.000Z'
 			});
 
-			const { getAiConfig } = await import('$lib/server/ai-config');
+			const { getAiConfig } = await import('#lib/server/ai-config.ts');
 			const config = await getAiConfig();
 
 			expect(config.llmProvider).toBe('openai-compatible');
@@ -264,7 +264,7 @@ describe('ai-config openai-compatible provider', () => {
 				updatedAt: '2024-01-01T00:00:00.000Z'
 			});
 
-			const { getAiConfig } = await import('$lib/server/ai-config');
+			const { getAiConfig } = await import('#lib/server/ai-config.ts');
 			await getAiConfig();
 
 			const persisted = JSON.parse(

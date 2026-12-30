@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { listTables, getRecords, createRecord, updateRecord, getLinkColumns, addLinks } from '$lib/server/nocodb';
-import { getIgnoredDevices, ignoreDevice, ignoreDevices } from '$lib/server/discovery-state';
+import { listTables, getRecords, createRecord, updateRecord, getLinkColumns, addLinks } from '#lib/server/nocodb.ts';
+import { getIgnoredDevices, ignoreDevice, ignoreDevices } from '#lib/server/discovery-state.ts';
 
 interface LinkBody {
 	action: 'link';

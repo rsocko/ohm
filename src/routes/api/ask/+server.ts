@@ -1,7 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { askElectrical } from '$lib/server/ai';
-import { getAiConfig } from '$lib/server/ai-config';
+import { askElectrical } from '#lib/server/ai.ts';
+import { getAiConfig } from '#lib/server/ai-config.ts';
 import { timingSafeEqual } from 'node:crypto';
 
 function getRequestApiKey(request: Request): string {

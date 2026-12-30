@@ -8,8 +8,8 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { registry } from '$lib/server/mcp';
-import type { ConfirmationPayload } from '$lib/server/mcp';
+import { registry } from '#lib/server/mcp/index.ts';
+import type { ConfirmationPayload } from '#lib/server/mcp/index.ts';
 
 export const POST: RequestHandler = async ({ request }) => {
 	const body = await request.json();

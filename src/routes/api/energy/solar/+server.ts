@@ -4,9 +4,9 @@
  */
 
 import type { RequestHandler } from './$types';
-import { getSolarReading, getSolarHistory } from '$lib/server/ha-energy';
-import { getSolarConfig } from '$lib/server/solar-config';
-import type { SolarReading, SolarSummary, SolarResponse, HistoryPoint, TimeRange } from '$lib/types/energy';
+import { getSolarReading, getSolarHistory } from '#lib/server/ha-energy.ts';
+import { getSolarConfig } from '#lib/server/solar-config.ts';
+import type { SolarReading, SolarSummary, SolarResponse, HistoryPoint, TimeRange } from '#lib/types/energy.ts';
 
 const RANGE_HOURS: Record<Exclude<TimeRange, 'live'>, number> = {
 	'1h': 1,

@@ -1,15 +1,15 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getDevices, getClients, mapDeviceTypeToRole, inferPowerSource } from '$lib/server/unifi';
-import type { UnifiPort } from '$lib/server/unifi';
-import { getHADevices, getHAAreas } from '$lib/server/ha-devices';
-import { isConfigured as isHAConfigured } from '$lib/server/ha-transport';
-import { getUnifiConfig } from '$lib/server/unifi-config';
-import { listTables, getRecords } from '$lib/server/nocodb';
-import { getIgnoredDevices, type DiscoveryItem, type DiscoveryResponse } from '$lib/server/discovery-state';
-import { fuzzyScore, findBestMatches } from '$lib/server/fuzzy-match';
-import { inferDeviceCategory, inferCategoryFromHA } from '$lib/server/device-category';
-import { unifiCache, haCache } from '$lib/server/cache';
+import { getDevices, getClients, mapDeviceTypeToRole, inferPowerSource } from '#lib/server/unifi.ts';
+import type { UnifiPort } from '#lib/server/unifi.ts';
+import { getHADevices, getHAAreas } from '#lib/server/ha-devices.ts';
+import { isConfigured as isHAConfigured } from '#lib/server/ha-transport.ts';
+import { getUnifiConfig } from '#lib/server/unifi-config.ts';
+import { listTables, getRecords } from '#lib/server/nocodb.ts';
+import { getIgnoredDevices, type DiscoveryItem, type DiscoveryResponse } from '#lib/server/discovery-state.ts';
+import { fuzzyScore, findBestMatches } from '#lib/server/fuzzy-match.ts';
+import { inferDeviceCategory, inferCategoryFromHA } from '#lib/server/device-category.ts';
+import { unifiCache, haCache } from '#lib/server/cache.ts';
 
 function inferArea(deviceName: string, areas: Array<{ id: number; name: string }>): { id: number; name: string } | null {
 	const lower = deviceName.toLowerCase();

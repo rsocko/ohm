@@ -2,7 +2,7 @@
 	import Icon from '@iconify/svelte';
 	import { animate } from 'motion';
 	import { flip } from 'svelte/animate';
-	import type { EnergyInsightItem } from '$lib/services/energy/insights';
+	import type { EnergyInsightItem } from '#lib/services/energy/insights.ts';
 	import type { TransitionConfig } from 'svelte/transition';
 
 	interface Props {

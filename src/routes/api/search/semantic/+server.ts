@@ -6,7 +6,7 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { semanticSearch, reindex, getIndexStatus } from '$lib/server/vector-store';
+import { semanticSearch, reindex, getIndexStatus } from '#lib/server/vector-store.ts';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const query = url.searchParams.get('q');

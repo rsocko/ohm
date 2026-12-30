@@ -5,7 +5,7 @@
  * and the discovery endpoint into a single source of truth.
  */
 
-import { loadTypeConfig } from '$lib/config/device-types';
+import { loadTypeConfig } from '#lib/config/device-types.ts';
 
 export type DeviceCategory =
 	| 'networking'

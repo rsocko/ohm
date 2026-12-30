@@ -19,7 +19,7 @@ import {
 import { getEntityMappings } from './energy-mappings';
 import { getSolarReading, calculateCost, getCircuitReadings } from './ha-energy';
 import { getSolarConfig } from './solar-config';
-import type { LiveSSEData, CapacityAlert, CircuitReading, EntityMapping } from '$lib/types/energy';
+import type { LiveSSEData, CapacityAlert, CircuitReading, EntityMapping } from '#lib/types/energy.ts';
 
 // --- Types ---
 

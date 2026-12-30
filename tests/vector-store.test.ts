@@ -9,7 +9,7 @@
  * active, without a live gateway or database.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AiConfig } from '$lib/server/ai-config';
+import type { AiConfig } from '#lib/server/ai-config.ts';
 
 const createOpenAIMock = vi.fn();
 const embeddingMock = vi.fn((modelId: string) => ({ __modelId: modelId }));
@@ -31,11 +31,11 @@ vi.mock('ai', () => ({
 	embed: async () => ({ embedding: [0.1, 0.2, 0.3] })
 }));
 
-vi.mock('$lib/server/ai-config', () => ({
+vi.mock('#lib/server/ai-config.ts', () => ({
 	getAiConfig: async () => mockConfig
 }));
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db/index.ts', () => ({
 	db: {
 		getRooms: vi.fn(async () => [{ id: 1, name: 'Test Room', floor: 'Main', homeName: 'Test Home' }]),
 		getPanels: vi.fn(async () => []),
@@ -72,7 +72,7 @@ describe('vector-store embeddings via the OpenAI-compatible provider', () => {
 	it('routes embeddings through the gateway (e.g. Bifrost) when it is the active provider', async () => {
 		mockConfig = baseConfig({ llmProvider: 'openai-compatible', compatibleApiKey: '' });
 
-		const { reindex } = await import('$lib/server/vector-store');
+		const { reindex } = await import('#lib/server/vector-store.ts');
 		const result = await reindex();
 
 		expect(result.documentCount).toBe(1);
@@ -91,7 +91,7 @@ describe('vector-store embeddings via the OpenAI-compatible provider', () => {
 			compatibleApiKey: 'sk-test'
 		});
 
-		const { reindex } = await import('$lib/server/vector-store');
+		const { reindex } = await import('#lib/server/vector-store.ts');
 		await reindex();
 
 		expect(createOpenAIMock).toHaveBeenCalledWith({
@@ -103,7 +103,7 @@ describe('vector-store embeddings via the OpenAI-compatible provider', () => {
 	it('falls back to Ollama for embeddings when the active provider is ollama', async () => {
 		mockConfig = baseConfig({ llmProvider: 'ollama' });
 
-		const { reindex } = await import('$lib/server/vector-store');
+		const { reindex } = await import('#lib/server/vector-store.ts');
 		await reindex();
 
 		expect(createOpenAIMock).toHaveBeenCalledWith({ baseURL: 'http://localhost:11434/v1', apiKey: 'ollama' });
@@ -114,7 +114,7 @@ describe('vector-store embeddings via the OpenAI-compatible provider', () => {
 		mockConfig = baseConfig({ llmProvider: 'openai-compatible' });
 		embedManyMock.mockRejectedValueOnce(new Error('Gateway embeddings endpoint unavailable'));
 
-		const { reindex } = await import('$lib/server/vector-store');
+		const { reindex } = await import('#lib/server/vector-store.ts');
 
 		await expect(reindex()).rejects.toThrow('Gateway embeddings endpoint unavailable');
 	});

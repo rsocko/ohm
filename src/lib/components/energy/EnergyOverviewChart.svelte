@@ -3,7 +3,7 @@
 	 * Combined overview chart — dual-line trend showing production + consumption
 	 * over time. Uses native SVG polylines for a zero-dep, lightweight chart.
 	 */
-	import type { HistoryPoint } from '$lib/types/energy';
+	import type { HistoryPoint } from '#lib/types/energy.ts';
 
 	interface Props {
 		/** Consumption data points (today's total load) */

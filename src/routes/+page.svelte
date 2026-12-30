@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Icon from '@iconify/svelte';
-	import EnergyInsights from '$lib/components/energy/EnergyInsights.svelte';
-	import { buildEnergyInsights } from '$lib/services/energy/insights';
-	import { geo, type HomeLocation } from '$lib/stores/geolocation.svelte';
-	import { dataStore, ensureLoaded } from '$lib/stores/data.svelte';
-	import { homeContext, homeFiltered, initHomeContext } from '$lib/stores/home-context.svelte';
-	import { chatState, initChat } from '$lib/stores/chat.svelte';
-	import type { HistoryPoint, HistoricalSummary } from '$lib/types/energy';
+	import EnergyInsights from '#lib/components/energy/EnergyInsights.svelte';
+	import { buildEnergyInsights } from '#lib/services/energy/insights.ts';
+	import { geo, type HomeLocation } from '#lib/stores/geolocation.svelte.ts';
+	import { dataStore, ensureLoaded } from '#lib/stores/data.svelte.ts';
+	import { homeContext, homeFiltered, initHomeContext } from '#lib/stores/home-context.svelte.ts';
+	import { chatState, initChat } from '#lib/stores/chat.svelte.ts';
+	import type { HistoryPoint, HistoricalSummary } from '#lib/types/energy.ts';
 
 	let loading = $derived(!dataStore.loaded);
 	let geoToast: string | null = $state(null);

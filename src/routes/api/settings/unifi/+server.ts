@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getUnifiConfigSafe, saveUnifiConfig } from '$lib/server/unifi-config';
+import { getUnifiConfigSafe, saveUnifiConfig } from '#lib/server/unifi-config.ts';
 
 function getHomeId(url: URL): number | null {
 	const raw = url.searchParams.get('homeId');

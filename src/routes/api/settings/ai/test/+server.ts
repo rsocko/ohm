@@ -1,8 +1,8 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { testLlmConnection } from '$lib/server/ai';
-import type { LlmProvider } from '$lib/server/ai-config';
-import { authorizeAiSettingsRequest } from '$lib/server/ai-settings-auth';
+import { testLlmConnection } from '#lib/server/ai.ts';
+import type { LlmProvider } from '#lib/server/ai-config.ts';
+import { authorizeAiSettingsRequest } from '#lib/server/ai-settings-auth.ts';
 
 export const POST: RequestHandler = async ({ request }) => {
 	const unauthorized = authorizeAiSettingsRequest(request);

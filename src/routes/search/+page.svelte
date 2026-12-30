@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import Icon from '@iconify/svelte';
 
 	interface V3Record {
@@ -87,7 +87,7 @@
 	}
 
 	function saveRecent(term: string) {
-		const filtered = recentSearches.filter(s => s.toLowerCase() !== term.toLowerCase());
+		const filtered = recentSearches.filter((s) => s.toLowerCase() !== term.toLowerCase());
 		recentSearches = [term, ...filtered].slice(0, MAX_RECENT);
 		try { localStorage.setItem(RECENT_KEY, JSON.stringify(recentSearches)); } catch {}
 	}
@@ -112,22 +112,22 @@
 			return [panelName, num ? `#${num}` : '', amps ? `${amps}A` : ''].filter(Boolean).join(' · ');
 		}
 		if (tableName === 'Area') {
-			const floor = (f.Floor as string) || '';
+			const floor = f.Floor as string || '';
 			return floor;
 		}
 		if (tableName === 'Load') {
-			const type = (f['Device Type'] as string) || '';
+			const type = f['Device Type'] as string || '';
 			const area = f.Area as { fields?: { Name?: string } } | undefined;
 			return [type, area?.fields?.Name].filter(Boolean).join(' · ');
 		}
 		if (tableName === 'Receptacle') {
-			const type = (f['Receptacle Type'] as string) || '';
+			const type = f['Receptacle Type'] as string || '';
 			const area = f.Area as { fields?: { Name?: string } } | undefined;
 			return [type, area?.fields?.Name].filter(Boolean).join(' · ');
 		}
 		if (tableName === 'Panel') {
-			const loc = (f.Location as string) || '';
-			const size = (f['Service Size'] as string) || '';
+			const loc = f.Location as string || '';
+			const size = f['Service Size'] as string || '';
 			return [loc, size].filter(Boolean).join(' · ');
 		}
 		return '';
@@ -142,13 +142,13 @@
 			return 'lucide:plug-zap';
 		}
 		if (tableName === 'Receptacle') {
-			const type = (record.fields['Receptacle Type'] as string) || '';
+			const type = record.fields['Receptacle Type'] as string || '';
 			if (type.includes('Smart')) return 'mdi:home-automation';
 			if (type.includes('Dimmer')) return 'mdi:brightness-6';
 			return 'mdi:power-socket-us';
 		}
 		if (tableName === 'Load') {
-			const type = (record.fields['Device Type'] as string) || '';
+			const type = record.fields['Device Type'] as string || '';
 			if (type.includes('Light')) return 'mdi:ceiling-light';
 			if (type.includes('Fan')) return 'mdi:ceiling-fan-light';
 			if (type.includes('Camera')) return 'mdi:cctv';
@@ -401,48 +401,55 @@
 
 			<!-- Text-match results (grouped by category) -->
 			{#if totalResults > 0}
-			{#each Object.entries(filteredResults) as [tableName, records]}
-				{@const cat = getCategoryInfo(tableName)}
-				<div>
+				{#each Object.entries(filteredResults) as [tableName, records]}
+					{@const cat = getCategoryInfo(tableName)}
+					<div>
 					<h2 class="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide {cat.color} mb-1.5 px-1">
 						<Icon icon={cat.icon} width={13} />
 						{cat.label}
 					</h2>
-					<div class="space-y-1">
-						{#each records as record}
-							{@const link = getLink(tableName, record)}
-							{@const subtext = getSubtext(tableName, record)}
-							{@const icon = getResultIcon(tableName, record)}
-							{#if link}
-								<a href={link} class="flex items-center gap-3 bg-slate-800/60 rounded-lg p-3 border border-slate-700/40 hover:border-slate-500/50 transition-colors">
-									<div class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-700/60 shrink-0">
-										<Icon {icon} width={18} class={cat.color} />
-									</div>
-									<div class="flex-1 min-w-0">
-										<p class="text-sm text-white font-medium truncate">{getDisplayName(record)}</p>
-										{#if subtext}
-											<p class="text-xs text-slate-500 truncate mt-0.5">{subtext}</p>
-										{/if}
-									</div>
+						<div class="space-y-1">
+							{#each records as record}
+								{@const link = getLink(tableName, record)}
+								{@const subtext = getSubtext(tableName, record)}
+								{@const icon = getResultIcon(tableName, record)}
+								{#if link}
+									<a
+										href={link}
+										class="flex items-center gap-3 bg-slate-800/60 rounded-lg p-3 border border-slate-700/40 hover:border-slate-500/50 transition-colors"
+									>
+										<div
+											class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-700/60 shrink-0"
+										><Icon icon={icon} width={18} class={cat.color} /></div>
+
+										<div class="flex-1 min-w-0">
+											<p class="text-sm text-white font-medium truncate">{getDisplayName(record)}</p>
+											{#if subtext}
+												<p class="text-xs text-slate-500 truncate mt-0.5">{subtext}</p>
+											{/if}
+										</div>
 									<Icon icon="mdi:chevron-right" width={16} class="text-slate-600 shrink-0" />
-								</a>
-							{:else}
-								<div class="flex items-center gap-3 bg-slate-800/60 rounded-lg p-3 border border-slate-700/40">
-									<div class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-700/60 shrink-0">
-										<Icon {icon} width={18} class={cat.color} />
+									</a>
+								{:else}
+									<div
+										class="flex items-center gap-3 bg-slate-800/60 rounded-lg p-3 border border-slate-700/40"
+									>
+										<div
+											class="w-9 h-9 flex items-center justify-center rounded-lg bg-slate-700/60 shrink-0"
+										><Icon icon={icon} width={18} class={cat.color} /></div>
+
+										<div class="flex-1 min-w-0">
+											<p class="text-sm text-white font-medium truncate">{getDisplayName(record)}</p>
+											{#if subtext}
+												<p class="text-xs text-slate-500 truncate mt-0.5">{subtext}</p>
+											{/if}
+										</div>
 									</div>
-									<div class="flex-1 min-w-0">
-										<p class="text-sm text-white font-medium truncate">{getDisplayName(record)}</p>
-										{#if subtext}
-											<p class="text-xs text-slate-500 truncate mt-0.5">{subtext}</p>
-										{/if}
-									</div>
-								</div>
-							{/if}
-						{/each}
+								{/if}
+							{/each}
+						</div>
 					</div>
-				</div>
-			{/each}
+				{/each}
 			{/if}
 		{/if}
 	</div>

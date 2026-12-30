@@ -2,7 +2,7 @@
  * Database provider barrel export.
  * 
  * All server code that needs data access should import from here:
- *   import { db } from '$lib/server/db';
+ *   import { db } from '#lib/server/db/index.ts';
  * 
  * The active provider is selected by the DB_PROVIDER env var.
  * Currently only 'nocodb' is implemented; 'sqlite' will be added in Phase 2.

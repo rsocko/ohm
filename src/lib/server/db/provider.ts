@@ -1,7 +1,7 @@
 /**
  * DataProvider interface — the abstraction layer between the app and the backing store.
  * 
- * Consumers import from `$lib/server/db` and get whichever provider is active.
+ * Consumers import from `#lib/server/db/index.ts` and get whichever provider is active.
  * This interface uses domain models (typed) instead of raw field bags.
  */
 

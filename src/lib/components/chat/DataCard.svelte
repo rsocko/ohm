@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { DataCardContent } from '$lib/types/chat';
+	import type { DataCardContent } from '#lib/types/chat.ts';
 	import Icon from '@iconify/svelte';
 
 	interface Props {

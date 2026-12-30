@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { DEFAULT_PRINTER_CONFIG, type PrinterConfig, type TapeWidth, type LabelLength } from '$lib/services/label-printing/types';
+import { DEFAULT_PRINTER_CONFIG, type PrinterConfig, type TapeWidth, type LabelLength } from '#lib/services/label-printing/types.ts';
 
 export type DefaultCircuitFormat = 'compact' | 'detailed';
 
