@@ -5,15 +5,15 @@
 	import { page } from '$app/state';
 	import Icon from '@iconify/svelte';
 	import { toast } from 'svelte-sonner';
-	import { getDisplayName } from '$lib/utils/display-name';
-	import PanelLabelActions from '$lib/components/labels/PanelLabelActions.svelte';
-	import LabelPreview from '$lib/components/labels/LabelPreview.svelte';
-	import { renderCircuitLabel, renderQrLabel, buildCircuitUrl, getLabelDimensions, circuitTemplateFromConfig } from '$lib/services/label-printing';
-	import type { RenderedLabel, PrinterConfig } from '$lib/services/label-printing';
-	import type { LiveSSEData } from '$lib/types/energy';
-	import PanelARView from '$lib/components/ar/PanelARView.svelte';
-	import EntityPicker from '$lib/components/energy/EntityPicker.svelte';
-	import Sparkline from '$lib/components/energy/Sparkline.svelte';
+	import { getDisplayName } from '#lib/utils/display-name.ts';
+	import PanelLabelActions from '#lib/components/labels/PanelLabelActions.svelte';
+	import LabelPreview from '#lib/components/labels/LabelPreview.svelte';
+	import { renderCircuitLabel, renderQrLabel, buildCircuitUrl, getLabelDimensions, circuitTemplateFromConfig } from '#lib/services/label-printing/index.ts';
+	import type { RenderedLabel, PrinterConfig } from '#lib/services/label-printing/index.ts';
+	import type { LiveSSEData } from '#lib/types/energy.ts';
+	import PanelARView from '#lib/components/ar/PanelARView.svelte';
+	import EntityPicker from '#lib/components/energy/EntityPicker.svelte';
+	import Sparkline from '#lib/components/energy/Sparkline.svelte';
 
 	interface V3Record {
 		id: number;
@@ -29,8 +29,8 @@
 		height: number;
 	}
 
-	import { dataStore, ensureLoaded, refresh } from '$lib/stores/data.svelte';
-	import { homeFiltered, homeContext } from '$lib/stores/home-context.svelte';
+	import { dataStore, ensureLoaded, refresh } from '#lib/stores/data.svelte.ts';
+	import { homeFiltered, homeContext } from '#lib/stores/home-context.svelte.ts';
 
 	let panels: V3Record[] = $state([]);
 	let circuits: V3Record[] = $state([]);

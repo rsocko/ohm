@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { ChatMessage } from '$lib/types/chat';
+	import type { ChatMessage } from '#lib/types/chat.ts';
 	import DataCard from './DataCard.svelte';
 	import ActionConfirmation from './ActionConfirmation.svelte';
 	import BatchConfirmation from './BatchConfirmation.svelte';
 	import Icon from '@iconify/svelte';
-	import { closeChat } from '$lib/stores/chat.svelte';
+	import { closeChat } from '#lib/stores/chat.svelte.ts';
 	import { goto } from '$app/navigation';
 	import { marked } from 'marked';
 

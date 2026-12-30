@@ -12,7 +12,7 @@ import {
 	getTableMeta,
 	replaceLinks,
 	supplementSystemLinks
-} from '$lib/server/nocodb';
+} from '#lib/server/nocodb.ts';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const action = url.searchParams.get('action');

@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import Icon from '@iconify/svelte';
 	import { toast } from 'svelte-sonner';
-	import type { DiscoveryItem, DiscoveryResponse } from '$lib/types/discovery';
+	import type { DiscoveryItem, DiscoveryResponse } from '#lib/types/discovery.ts';
 
 	let data = $state<DiscoveryResponse | null>(null);
 	let loading = $state(true);

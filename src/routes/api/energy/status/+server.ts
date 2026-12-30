@@ -5,7 +5,7 @@
  */
 
 import type { RequestHandler } from './$types';
-import { getStatus, addStatusClient } from '$lib/server/ha-websocket-bridge';
+import { getStatus, addStatusClient } from '#lib/server/ha-websocket-bridge.ts';
 
 /** GET /api/energy/status — returns current status as JSON */
 export const GET: RequestHandler = async ({ url }) => {

@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getPoeBudget } from '$lib/server/unifi';
+import { getPoeBudget } from '#lib/server/unifi.ts';
 
 export const GET: RequestHandler = async ({ params, url }) => {
 	const { mac } = params;

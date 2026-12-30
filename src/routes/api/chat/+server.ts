@@ -1,11 +1,11 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getLlmProvider } from '$lib/server/llm-provider';
+import { getLlmProvider } from '#lib/server/llm-provider.ts';
 import { streamText, tool, isStepCount } from 'ai';
 import { z } from 'zod';
-import { registry, isConfirmation, isDataResult } from '$lib/server/mcp';
-import type { ConfirmationPayload, HomeContext } from '$lib/server/mcp';
-import { getVocabularySummary } from '$lib/server/db/vocabulary';
+import { registry, isConfirmation, isDataResult } from '#lib/server/mcp/index.ts';
+import type { ConfirmationPayload, HomeContext } from '#lib/server/mcp/index.ts';
+import { getVocabularySummary } from '#lib/server/db/vocabulary.ts';
 
 const SYSTEM_PROMPT = `You're Ohm, a friendly and knowledgeable electrical assistant for your homes. Think of yourself as a helpful housemate who happens to know exactly where every circuit and outlet is — approachable, warm, and quick with a clear answer.
 

@@ -7,7 +7,7 @@
  * each provider case is built with, without making real network calls.
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AiConfig } from '$lib/server/ai-config';
+import type { AiConfig } from '#lib/server/ai-config.ts';
 
 const createOpenAIMock = vi.fn((opts: Record<string, unknown>) => ({ __opts: opts }));
 
@@ -37,7 +37,7 @@ beforeEach(() => {
 
 describe('getLlmProviderFromConfig', () => {
 	it('builds an ollama provider against the local /v1 endpoint', async () => {
-		const { getLlmProviderFromConfig } = await import('$lib/server/llm-provider');
+		const { getLlmProviderFromConfig } = await import('#lib/server/llm-provider.ts');
 		const result = getLlmProviderFromConfig(baseConfig({ llmProvider: 'ollama' }));
 
 		expect(result.providerName).toBe('ollama');
@@ -49,7 +49,7 @@ describe('getLlmProviderFromConfig', () => {
 	});
 
 	it('builds a generic openai-compatible provider against the configured gateway URL with a dummy key when none is set', async () => {
-		const { getLlmProviderFromConfig } = await import('$lib/server/llm-provider');
+		const { getLlmProviderFromConfig } = await import('#lib/server/llm-provider.ts');
 		const result = getLlmProviderFromConfig(
 			baseConfig({
 				llmProvider: 'openai-compatible',
@@ -71,7 +71,7 @@ describe('getLlmProviderFromConfig', () => {
 	});
 
 	it('passes through a user-configured API key for the openai-compatible provider', async () => {
-		const { getLlmProviderFromConfig } = await import('$lib/server/llm-provider');
+		const { getLlmProviderFromConfig } = await import('#lib/server/llm-provider.ts');
 		const result = getLlmProviderFromConfig(
 			baseConfig({
 				llmProvider: 'openai-compatible',
@@ -90,7 +90,7 @@ describe('getLlmProviderFromConfig', () => {
 	});
 
 	it('supports any OpenAI-wire-compatible URL shape (e.g. an Open-WebUI /api path)', async () => {
-		const { getLlmProviderFromConfig } = await import('$lib/server/llm-provider');
+		const { getLlmProviderFromConfig } = await import('#lib/server/llm-provider.ts');
 		const result = getLlmProviderFromConfig(
 			baseConfig({
 				llmProvider: 'openai-compatible',

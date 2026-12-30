@@ -4,8 +4,8 @@
 	 * grouped proposed changes before commit. Follows the design mockup in
 	 * docs/mockups/voice-config-batch-confirmation.html.
 	 */
-	import type { BatchConfirmationContent } from '$lib/types/chat';
-	import { chatState, confirmBatch, cancelBatch } from '$lib/stores/chat.svelte';
+	import type { BatchConfirmationContent } from '#lib/types/chat.ts';
+	import { chatState, confirmBatch, cancelBatch } from '#lib/stores/chat.svelte.ts';
 	import Icon from '@iconify/svelte';
 
 	interface Props {

@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getEntities, isConfigured } from '$lib/server/ha-client';
+import { getEntities, isConfigured } from '#lib/server/ha-client.ts';
 
 /**
  * GET /api/ha/entities — Fetch entity states from Home Assistant

@@ -3,8 +3,8 @@
  * Uses SSE-based streaming from the MCP chat endpoint.
  */
 
-import type { ChatMessage, ChatContext, BatchConfirmationContent } from '$lib/types/chat';
-import type { ConfirmationPayload } from '$lib/server/mcp/types';
+import type { ChatMessage, ChatContext, BatchConfirmationContent } from '#lib/types/chat.ts';
+import type { ConfirmationPayload } from '#lib/server/mcp/types.ts';
 
 const STORAGE_KEY = 'electrical-ai-chat-messages';
 const MAX_MESSAGES = 200;

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { TimeRange } from '$lib/types/energy';
+	import type { TimeRange } from '#lib/types/energy.ts';
 
 	let { selected = $bindable('live'), onchange }: { selected: TimeRange; onchange?: (range: TimeRange) => void } = $props();
 

@@ -7,13 +7,13 @@
 
 import type { ToolDefinition, ToolResponse } from '../types';
 import { getHomeContext } from '../types';
-import { getEntityMappings } from '$lib/server/energy-mappings';
-import { getCircuitReadings, getSolarReading, calculateCost } from '$lib/server/ha-energy';
-import { checkConnection as checkHAConnection } from '$lib/server/ha-energy';
-import * as haClient from '$lib/server/ha-client';
-import * as unifi from '$lib/server/unifi';
-import { db } from '$lib/server/db';
-import { findBestMatches } from '$lib/server/fuzzy-match';
+import { getEntityMappings } from '#lib/server/energy-mappings.ts';
+import { getCircuitReadings, getSolarReading, calculateCost } from '#lib/server/ha-energy.ts';
+import { checkConnection as checkHAConnection } from '#lib/server/ha-energy.ts';
+import * as haClient from '#lib/server/ha-client.ts';
+import * as unifi from '#lib/server/unifi.ts';
+import { db } from '#lib/server/db/index.ts';
+import { findBestMatches } from '#lib/server/fuzzy-match.ts';
 
 // ─── B1: get_energy_reading ──────────────────────────────────────────────────
 

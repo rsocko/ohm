@@ -4,16 +4,16 @@
  */
 
 import type { RequestHandler } from './$types';
-import { getHistory } from '$lib/server/ha-energy';
-import { getEntityMappings } from '$lib/server/energy-mappings';
-import { getSolarConfig } from '$lib/server/solar-config';
+import { getHistory } from '#lib/server/ha-energy.ts';
+import { getEntityMappings } from '#lib/server/energy-mappings.ts';
+import { getSolarConfig } from '#lib/server/solar-config.ts';
 import type {
 	TimeRange,
 	CircuitHistory,
 	HistoryPoint,
 	HistoryResponse,
 	HistoricalComparison
-} from '$lib/types/energy';
+} from '#lib/types/energy.ts';
 
 const RANGE_DURATIONS: Record<Exclude<TimeRange, 'live'>, number> = {
 	'1h': 60 * 60 * 1000,

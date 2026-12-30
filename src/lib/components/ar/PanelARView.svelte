@@ -14,7 +14,7 @@
 		type GridCalibration,
 		type SlotPosition,
 		type UtilizationResult
-	} from '$lib/services/ar';
+	} from '#lib/services/ar/index.ts';
 
 	interface V3Record {
 		id: number;

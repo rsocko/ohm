@@ -1,5 +1,5 @@
-import { getAiConfig, type AiConfig } from '$lib/server/ai-config';
-import { getLlmProvider, getLlmProviderFromConfig } from '$lib/server/llm-provider';
+import { getAiConfig, type AiConfig } from '#lib/server/ai-config.ts';
+import { getLlmProvider, getLlmProviderFromConfig } from '#lib/server/llm-provider.ts';
 import { generateText } from 'ai';
 
 export interface AskElectricalResult {

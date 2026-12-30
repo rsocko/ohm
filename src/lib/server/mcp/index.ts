@@ -2,7 +2,7 @@
  * MCP Tool Registry — central dispatcher for all domain tools.
  * 
  * Usage:
- *   import { registry } from '$lib/server/mcp';
+ *   import { registry } from '#lib/server/mcp/index.ts';
  *   const result = await registry.call('get_room_summary', { room_name: 'Kitchen' });
  *   const confirmed = await registry.executeConfirmed('create_room', { ...args });
  */

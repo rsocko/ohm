@@ -4,29 +4,29 @@
 	import { cubicOut } from 'svelte/easing';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
-	import DynamicIcon from '$lib/components/DynamicIcon.svelte';
-	import IconPicker from '$lib/components/IconPicker.svelte';
-	import QuickAddLoad from '$lib/components/QuickAddLoad.svelte';
-	import type { SavedLoad } from '$lib/components/QuickAddLoad.svelte';
-	import QuickAddReceptacle from '$lib/components/QuickAddReceptacle.svelte';
-	import type { SavedReceptacle } from '$lib/components/QuickAddReceptacle.svelte';
-	import LoadEditForm from '$lib/components/LoadEditForm.svelte';
+	import DynamicIcon from '#lib/components/DynamicIcon.svelte';
+	import IconPicker from '#lib/components/IconPicker.svelte';
+	import QuickAddLoad from '#lib/components/QuickAddLoad.svelte';
+	import type { SavedLoad } from '#lib/components/QuickAddLoad.svelte';
+	import QuickAddReceptacle from '#lib/components/QuickAddReceptacle.svelte';
+	import type { SavedReceptacle } from '#lib/components/QuickAddReceptacle.svelte';
+	import LoadEditForm from '#lib/components/LoadEditForm.svelte';
 	import Icon from '@iconify/svelte';
 	import { toast } from 'svelte-sonner';
-	import ConfirmDialog from '$lib/components/ui/ConfirmDialog.svelte';
-	import Tooltip from '$lib/components/ui/Tooltip.svelte';
-	import { getDisplayName, getFullName } from '$lib/utils/display-name';
-	import { tooltip } from '$lib/actions/tooltip';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
+	import Tooltip from '#lib/components/ui/Tooltip.svelte';
+	import { getDisplayName, getFullName } from '#lib/utils/display-name.ts';
+	import { tooltip } from '#lib/actions/tooltip.ts';
 	import {
 		loadTypeConfig,
 		receptacleTypeConfig,
 		networkRoleOptions,
 		powerSourceOptions,
 		type V3Record
-	} from '$lib/config/device-types';
+	} from '#lib/config/device-types.ts';
 
-	import { dataStore, ensureLoaded, invalidate } from '$lib/stores/data.svelte';
-	import { homeFiltered, homeContext } from '$lib/stores/home-context.svelte';
+	import { dataStore, ensureLoaded, invalidate } from '#lib/stores/data.svelte.ts';
+	import { homeFiltered, homeContext } from '#lib/stores/home-context.svelte.ts';
 
 	interface Attachment {
 		path: string;
@@ -544,7 +544,7 @@
 		untrack(() => handleDeepLinkParams(url));
 	});
 
-	function handleDeepLinkParams(url: URL) {
+	function handleDeepLinkParams(url: typeof page.url) {
 		const urlParams = url.searchParams;
 
 		// ?view=floorplan

@@ -5,7 +5,7 @@
  * Caches mappings in memory with periodic refresh.
  */
 
-import type { EntityMapping } from '$lib/types/energy';
+import type { EntityMapping } from '#lib/types/energy.ts';
 import { getTableByName, getRecords, updateRecord, type V3Record } from './nocodb';
 
 const CACHE_TTL = 30 * 60 * 1000; // 30 minutes — invalidated on write

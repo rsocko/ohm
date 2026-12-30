@@ -57,5 +57,8 @@ jobs:
           npx playwright install --with-deps chromium
           npx playwright test --config playwright.pwa.config.ts
 
+      - name: Verify rooms device editor
+        run: npx playwright test --config playwright.config.ts tests/e2e/rooms-device-editor.spec.ts
+
       - name: Build container
         run: docker build .

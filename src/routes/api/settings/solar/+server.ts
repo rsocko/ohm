@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getSolarConfig, saveSolarConfig } from '$lib/server/solar-config';
+import { getSolarConfig, saveSolarConfig } from '#lib/server/solar-config.ts';
 
 function getHomeId(url: URL): number | null {
 	const raw = url.searchParams.get('homeId');

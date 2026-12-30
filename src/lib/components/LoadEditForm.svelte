@@ -6,14 +6,14 @@
 	 * Used by: Devices page (inline, passes loadId only), Rooms page (inline, passes record directly).
 	 */
 	import Icon from '@iconify/svelte';
-	import IconPicker from '$lib/components/IconPicker.svelte';
+	import IconPicker from '#lib/components/IconPicker.svelte';
 	import {
 		loadTypeConfig,
 		receptacleTypeConfig,
 		networkRoleOptions,
 		powerSourceOptions,
 		type V3Record
-	} from '$lib/config/device-types';
+	} from '#lib/config/device-types.ts';
 
 	interface Props {
 		/** NocoDB record ID — used to fetch if no record prop given */

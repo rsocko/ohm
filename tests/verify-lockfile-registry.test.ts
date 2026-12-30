@@ -109,10 +109,17 @@ describe('verify-lockfile-registry guard', () => {
 		expect(verifyRegistrySources({ pkgJson, lockJson })).toHaveLength(2);
 	});
 
-	it('keeps the patched cookie transitive override in the lockfile', () => {
+	it('keeps vulnerable cookie versions out of the lockfile', () => {
 		const lockJson = JSON.parse(
 			readFileSync(new URL('../package-lock.json', import.meta.url), 'utf8'),
 		);
-		expect(lockJson.packages['node_modules/cookie'].version).toBe('0.7.2');
+		const cookies = Object.entries(lockJson.packages)
+			.filter(([path]) => path.endsWith('node_modules/cookie'))
+			.map(([, entry]) => (entry as { version: string }).version);
+		expect(cookies.some((version) => version.startsWith('2.'))).toBe(true);
+		for (const version of cookies) {
+			const [major, minor] = version.split('.').map(Number);
+			expect(major > 0 || minor >= 7).toBe(true);
+		}
 	});
 });

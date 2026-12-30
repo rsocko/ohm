@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getStatus } from '$lib/server/ha-client';
+import { getStatus } from '#lib/server/ha-client.ts';
 
 /**
  * GET /api/ha — Connection test and status

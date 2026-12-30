@@ -8,8 +8,8 @@
 
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { registry, isConfirmation, isDataResult } from '$lib/server/mcp';
-import type { ConfirmationPayload } from '$lib/server/mcp';
+import { registry, isConfirmation, isDataResult } from '#lib/server/mcp/index.ts';
+import type { ConfirmationPayload } from '#lib/server/mcp/index.ts';
 
 interface MCPRequest {
 	method: string;

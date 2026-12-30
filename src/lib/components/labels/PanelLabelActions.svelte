@@ -15,8 +15,8 @@
 		circuitTemplateFromConfig,
 		CIRCUIT_LABEL_COMPACT,
 		CIRCUIT_LABEL_DETAILED,
-	} from '$lib/services/label-printing';
-	import type { RenderedLabel, PrinterConfig } from '$lib/services/label-printing';
+	} from '#lib/services/label-printing/index.ts';
+	import type { RenderedLabel, PrinterConfig } from '#lib/services/label-printing/index.ts';
 	import LabelPreview from './LabelPreview.svelte';
 
 	interface V3Record {

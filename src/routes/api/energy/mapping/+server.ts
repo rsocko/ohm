@@ -6,9 +6,9 @@
  */
 
 import type { RequestHandler } from './$types';
-import { discoverEmporiaEntities, checkConnection } from '$lib/server/ha-energy';
-import { getEntityMappings, saveEntityMapping, deleteEntityMapping, getAllCircuits } from '$lib/server/energy-mappings';
-import type { MappingResponse } from '$lib/types/energy';
+import { discoverEmporiaEntities, checkConnection } from '#lib/server/ha-energy.ts';
+import { getEntityMappings, saveEntityMapping, deleteEntityMapping, getAllCircuits } from '#lib/server/energy-mappings.ts';
+import type { MappingResponse } from '#lib/types/energy.ts';
 
 export const GET: RequestHandler = async () => {
 	const haConnected = await checkConnection();

@@ -6,7 +6,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 
-export type { DiscoveryItem, DiscoveryResponse } from '$lib/types/discovery';
+export type { DiscoveryItem, DiscoveryResponse } from '#lib/types/discovery.ts';
 
 const DATA_DIR = resolve(process.cwd(), 'data');
 const IGNORED_FILE = resolve(DATA_DIR, 'ignored-devices.json');

@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AiConfig } from '$lib/server/ai-config';
+import type { AiConfig } from '#lib/server/ai-config.ts';
 
 let mockConfig: AiConfig;
 const askElectrical = vi.fn();
 
-vi.mock('$lib/server/ai-config', () => ({
+vi.mock('#lib/server/ai-config.ts', () => ({
 	getAiConfig: async () => mockConfig
 }));
 
-vi.mock('$lib/server/ai', () => ({
+vi.mock('#lib/server/ai.ts', () => ({
 	askElectrical
 }));
 

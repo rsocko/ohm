@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ActionConfirmationContent } from '$lib/types/chat';
-	import { chatState, confirmAction, cancelAction } from '$lib/stores/chat.svelte';
+	import type { ActionConfirmationContent } from '#lib/types/chat.ts';
+	import { chatState, confirmAction, cancelAction } from '#lib/stores/chat.svelte.ts';
 	import Icon from '@iconify/svelte';
 
 	interface Props {

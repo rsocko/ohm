@@ -1,6 +1,6 @@
 import { createOpenAI } from '@ai-sdk/openai';
-import type { AiConfig, LlmProvider } from '$lib/server/ai-config';
-import { getAiConfig } from '$lib/server/ai-config';
+import type { AiConfig, LlmProvider } from '#lib/server/ai-config.ts';
+import { getAiConfig } from '#lib/server/ai-config.ts';
 
 export interface LlmProviderConfig {
 	provider: ReturnType<typeof createOpenAI>;

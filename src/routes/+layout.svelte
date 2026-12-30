@@ -3,13 +3,13 @@
 	import Icon from '@iconify/svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { refresh, dataStore, refreshing, doRefresh } from '$lib/stores/data.svelte';
-	import { homeContext, initHomeContext } from '$lib/stores/home-context.svelte';
-	import { setContext as setChatContext } from '$lib/stores/chat.svelte';
+	import { refresh, dataStore, refreshing, doRefresh } from '#lib/stores/data.svelte.ts';
+	import { homeContext, initHomeContext } from '#lib/stores/home-context.svelte.ts';
+	import { setContext as setChatContext } from '#lib/stores/chat.svelte.ts';
 	import { onMount } from 'svelte';
 	import { Toaster } from 'svelte-sonner';
-	import IosPwaNudge from '$lib/components/ui/IosPwaNudge.svelte';
-	import AskOhmIcon from '$lib/components/icons/AskOhmIcon.svelte';
+	import IosPwaNudge from '#lib/components/ui/IosPwaNudge.svelte';
+	import AskOhmIcon from '#lib/components/icons/AskOhmIcon.svelte';
 
 	let { children, data } = $props();
 

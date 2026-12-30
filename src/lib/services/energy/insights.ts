@@ -1,4 +1,4 @@
-import type { HistoricalSummary, HistoryPoint } from '$lib/types/energy';
+import type { HistoricalSummary, HistoryPoint } from '#lib/types/energy.ts';
 
 export type EnergyInsightTone = 'solar' | 'consumption' | 'comparison' | 'efficiency';
 

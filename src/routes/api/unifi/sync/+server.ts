@@ -1,9 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getDevices, getClients, mapDeviceTypeToRole, inferPowerSource } from '$lib/server/unifi';
-import type { UnifiPort } from '$lib/server/unifi';
-import { updateLastSync } from '$lib/server/unifi-config';
-import { listTables, getRecords, updateRecord, replaceLinks } from '$lib/server/nocodb';
+import { getDevices, getClients, mapDeviceTypeToRole, inferPowerSource } from '#lib/server/unifi.ts';
+import type { UnifiPort } from '#lib/server/unifi.ts';
+import { updateLastSync } from '#lib/server/unifi-config.ts';
+import { listTables, getRecords, updateRecord, replaceLinks } from '#lib/server/nocodb.ts';
 
 interface MatchResult {
 	matched: Array<{

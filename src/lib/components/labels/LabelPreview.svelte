@@ -4,8 +4,8 @@
 -->
 <script lang="ts">
 	import Icon from '@iconify/svelte';
-	import { getPrinterService, downloadLabelAsPng, printSingleLabel, type PrinterConfig } from '$lib/services/label-printing';
-	import type { RenderedLabel } from '$lib/services/label-printing';
+	import { getPrinterService, downloadLabelAsPng, printSingleLabel, type PrinterConfig } from '#lib/services/label-printing/index.ts';
+	import type { RenderedLabel } from '#lib/services/label-printing/index.ts';
 
 	let {
 		label = null,

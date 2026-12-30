@@ -146,12 +146,12 @@ const { mockDb } = vi.hoisted(() => {
 	return { mockDb };
 });
 
-vi.mock('$lib/server/db', () => ({
+vi.mock('#lib/server/db/index.ts', () => ({
 	db: mockDb,
 	getProvider: () => mockDb,
 }));
 
-vi.mock('$lib/server/db/vocabulary', () => ({
+vi.mock('#lib/server/db/vocabulary.ts', () => ({
 	inferEntityFromDescription: (desc: string) => {
 		const lower = desc.toLowerCase();
 		if (lower.includes('light') || lower.includes('recessed') || lower.includes('fan') || lower.includes('camera')) {
@@ -193,7 +193,7 @@ vi.mock('$lib/server/db/vocabulary', () => ({
 	getVocabularySummary: () => '',
 }));
 
-vi.mock('$lib/server/fuzzy-match', () => ({
+vi.mock('#lib/server/fuzzy-match.ts', () => ({
 	findBestMatches: (query: string, items: any[], labelFn: (item: any) => string, opts: any) => {
 		const q = query.toLowerCase();
 		return items
@@ -203,20 +203,20 @@ vi.mock('$lib/server/fuzzy-match', () => ({
 	}
 }));
 
-vi.mock('$lib/server/vector-store', () => ({
+vi.mock('#lib/server/vector-store.ts', () => ({
 	semanticSearch: vi.fn(async () => [])
 }));
 
 // --- Cross-feature mocks (B1–B4) ---
 
-vi.mock('$lib/server/energy-mappings', () => ({
+vi.mock('#lib/server/energy-mappings.ts', () => ({
 	getEntityMappings: vi.fn(async () => [
 		{ circuitId: 11, circuitName: 'Kitchen Recessed Lights, Living Room', panelName: 'Main Panel', entityId: 'sensor.emporia_vue_circuit_7', powerEntityId: 'sensor.emporia_vue_circuit_7', energyEntityId: null, ampRating: 20, voltage: 120 },
 		{ circuitId: 1, circuitName: 'Living Room Plugs', panelName: 'Main Panel', entityId: 'sensor.emporia_vue_circuit_13', powerEntityId: 'sensor.emporia_vue_circuit_13', energyEntityId: null, ampRating: 15, voltage: 120 },
 	]),
 }));
 
-vi.mock('$lib/server/ha-energy', () => ({
+vi.mock('#lib/server/ha-energy.ts', () => ({
 	checkConnection: vi.fn(async () => true),
 	getCircuitReadings: vi.fn(async (mappings: any[]) => mappings.map((m: any) => ({
 		circuitId: m.circuitId,
@@ -238,7 +238,7 @@ vi.mock('$lib/server/ha-energy', () => ({
 	getUtilityRate: vi.fn(() => 0.138),
 }));
 
-vi.mock('$lib/server/ha-client', () => ({
+vi.mock('#lib/server/ha-client.ts', () => ({
 	isConfigured: vi.fn(async () => true),
 	getEntity: vi.fn(async (entityId: string) => {
 		const entities: Record<string, any> = {
@@ -264,7 +264,7 @@ vi.mock('$lib/server/ha-client', () => ({
 	})),
 }));
 
-vi.mock('$lib/server/unifi', () => ({
+vi.mock('#lib/server/unifi.ts', () => ({
 	getDevices: vi.fn(async () => [
 		{ mac: 'aa:bb:cc:dd:ee:01', ip: '192.0.2.1', name: 'Office AP', model: 'U6-Lite', model_in_lts: true, type: 'uap', adopted: true, state: 1, version: '6.5.28', system_stats: { cpu: '12', mem: '45', uptime: '86400' }, port_table: [] },
 		{ mac: 'aa:bb:cc:dd:ee:02', ip: '192.0.2.2', name: 'Main Switch', model: 'USW-24-PoE', model_in_lts: true, type: 'usw', adopted: true, state: 1, version: '6.5.28', system_stats: { cpu: '8', mem: '32', uptime: '172800' }, port_table: [{ port_idx: 1, name: 'Port 1', media: '1000BaseT', speed: 1000, up: true }, { port_idx: 2, name: 'Port 2', media: '1000BaseT', speed: 1000, up: false }] },
@@ -286,11 +286,11 @@ vi.mock('$lib/server/unifi', () => ({
 }));
 
 // Import tools after mocks are set up
-import { readTools } from '$lib/server/mcp/tools/read';
-import { writeTools } from '$lib/server/mcp/tools/write';
-import { crossFeatureReadTools } from '$lib/server/mcp/tools/cross-feature';
-import { crossFeatureWriteTools } from '$lib/server/mcp/tools/control';
-import { registry, isConfirmation, isDataResult } from '$lib/server/mcp';
+import { readTools } from '#lib/server/mcp/tools/read.ts';
+import { writeTools } from '#lib/server/mcp/tools/write.ts';
+import { crossFeatureReadTools } from '#lib/server/mcp/tools/cross-feature.ts';
+import { crossFeatureWriteTools } from '#lib/server/mcp/tools/control.ts';
+import { registry, isConfirmation, isDataResult } from '#lib/server/mcp/index.ts';
 
 beforeEach(() => {
 	mockDb.reset();

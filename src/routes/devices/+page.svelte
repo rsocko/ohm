@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Icon from '@iconify/svelte';
-	import LoadEditForm from '$lib/components/LoadEditForm.svelte';
-	import type { UnifiedDevice } from '$lib/types/unified';
-	import { homeContext, getHomeAreaIds } from '$lib/stores/home-context.svelte';
+	import LoadEditForm from '#lib/components/LoadEditForm.svelte';
+	import type { UnifiedDevice } from '#lib/types/unified.ts';
+	import { homeContext, getHomeAreaIds } from '#lib/stores/home-context.svelte.ts';
 
 	let allDevices: UnifiedDevice[] = $state([]);
 	let devices = $derived.by(() => {

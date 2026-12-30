@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { CostEstimate as CostEstimateType } from '$lib/types/energy';
+	import type { CostEstimate as CostEstimateType } from '#lib/types/energy.ts';
 
 	let { cost, totalWatts }: { cost: CostEstimateType | null; totalWatts: number } = $props();
 </script>

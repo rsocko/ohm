@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getHAConfig, getHAConfigSafe, saveHAConfig } from '$lib/server/ha-config';
+import { getHAConfig, getHAConfigSafe, saveHAConfig } from '#lib/server/ha-config.ts';
 
 function getHomeId(url: URL): number | null {
 	const raw = url.searchParams.get('homeId');

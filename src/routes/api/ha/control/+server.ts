@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { callService, isConfigured } from '$lib/server/ha-client';
+import { callService, isConfigured } from '#lib/server/ha-client.ts';
 
 /**
  * POST /api/ha/control — Control a device via Home Assistant service call

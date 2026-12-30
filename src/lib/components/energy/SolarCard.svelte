@@ -1,6 +1,6 @@
 <script lang="ts">
 	import Icon from '@iconify/svelte';
-	import type { SolarReading, HistoryPoint } from '$lib/types/energy';
+	import type { SolarReading, HistoryPoint } from '#lib/types/energy.ts';
 
 	let { solar, history = [] }: { solar: SolarReading | null; history?: HistoryPoint[] } = $props();
 

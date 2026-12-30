@@ -1,6 +1,6 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { getDevices, mapDeviceTypeToRole } from '$lib/server/unifi';
+import { getDevices, mapDeviceTypeToRole } from '#lib/server/unifi.ts';
 
 export const GET: RequestHandler = async ({ url }) => {
 	const homeId = url.searchParams.get('homeId') ? Number(url.searchParams.get('homeId')) : null;

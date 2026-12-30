@@ -6,8 +6,8 @@
 
 import type { ToolDefinition, ToolResponse, ToolResult, ToolError } from '../types';
 import { generateConfirmationId } from '../types';
-import * as haClient from '$lib/server/ha-client';
-import { findBestMatches } from '$lib/server/fuzzy-match';
+import * as haClient from '#lib/server/ha-client.ts';
+import { findBestMatches } from '#lib/server/fuzzy-match.ts';
 
 export const controlDevice: ToolDefinition = {
 	name: 'control_device',

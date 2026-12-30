@@ -15,7 +15,7 @@ describe('AI settings authorization', () => {
 	});
 
 	it('rejects missing and incorrect administrator credentials', async () => {
-		const { authorizeAiSettingsRequest } = await import('$lib/server/ai-settings-auth');
+		const { authorizeAiSettingsRequest } = await import('#lib/server/ai-settings-auth.ts');
 
 		expect(
 			authorizeAiSettingsRequest(new Request('http://localhost/api/settings/ai'))?.status
@@ -30,7 +30,7 @@ describe('AI settings authorization', () => {
 	});
 
 	it('accepts bearer and explicit admin-key headers', async () => {
-		const { authorizeAiSettingsRequest } = await import('$lib/server/ai-settings-auth');
+		const { authorizeAiSettingsRequest } = await import('#lib/server/ai-settings-auth.ts');
 
 		expect(
 			authorizeAiSettingsRequest(
@@ -51,7 +51,7 @@ describe('AI settings authorization', () => {
 	it('fails closed when no administrator credential is configured', async () => {
 		delete process.env.AI_SETTINGS_ADMIN_KEY;
 		vi.resetModules();
-		const { authorizeAiSettingsRequest } = await import('$lib/server/ai-settings-auth');
+		const { authorizeAiSettingsRequest } = await import('#lib/server/ai-settings-auth.ts');
 
 		const response = authorizeAiSettingsRequest(
 			new Request('http://localhost/api/settings/ai', {
@@ -67,12 +67,12 @@ describe('AI settings authorization', () => {
 	it('protects the settings and connection-test routes before calling credential-bearing code', async () => {
 		const getAiConfig = vi.fn();
 		const testLlmConnection = vi.fn();
-		vi.doMock('$lib/server/ai-config', () => ({
+		vi.doMock('#lib/server/ai-config.ts', () => ({
 			getAiConfig,
 			saveAiConfig: vi.fn(),
 			toSafeAiConfig: vi.fn()
 		}));
-		vi.doMock('$lib/server/ai', () => ({ testLlmConnection }));
+		vi.doMock('#lib/server/ai.ts', () => ({ testLlmConnection }));
 
 		const settingsRoute = await import('../src/routes/api/settings/ai/+server');
 		const testRoute = await import('../src/routes/api/settings/ai/test/+server');
@@ -102,7 +102,7 @@ describe('AI settings authorization', () => {
 			askAuthRequired: true,
 			updatedAt: null
 		};
-		vi.doMock('$lib/server/ai-config', () => ({
+		vi.doMock('#lib/server/ai-config.ts', () => ({
 			getAiConfig: vi.fn().mockResolvedValue(secretConfig),
 			saveAiConfig: vi.fn(),
 			toSafeAiConfig: (config: typeof secretConfig) => ({

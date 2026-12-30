@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import Icon from '@iconify/svelte';
-	import { chatState, initChat, sendMessage, clearMessages, setContext } from '$lib/stores/chat.svelte';
-	import { homeContext } from '$lib/stores/home-context.svelte';
-	import MessageBubble from '$lib/components/chat/MessageBubble.svelte';
-	import SuggestionChips from '$lib/components/chat/SuggestionChips.svelte';
-	import TypingIndicator from '$lib/components/chat/TypingIndicator.svelte';
-	import VoiceInput from '$lib/components/chat/VoiceInput.svelte';
-	import AskOhmIcon from '$lib/components/icons/AskOhmIcon.svelte';
-	import OhmLoader from '$lib/components/ui/OhmLoader.svelte';
+	import { chatState, initChat, sendMessage, clearMessages, setContext } from '#lib/stores/chat.svelte.ts';
+	import { homeContext } from '#lib/stores/home-context.svelte.ts';
+	import MessageBubble from '#lib/components/chat/MessageBubble.svelte';
+	import SuggestionChips from '#lib/components/chat/SuggestionChips.svelte';
+	import TypingIndicator from '#lib/components/chat/TypingIndicator.svelte';
+	import VoiceInput from '#lib/components/chat/VoiceInput.svelte';
+	import AskOhmIcon from '#lib/components/icons/AskOhmIcon.svelte';
+	import OhmLoader from '#lib/components/ui/OhmLoader.svelte';
 
 	let { data }: { data: { aiEnabled: boolean } } = $props();
 	let input = $state('');

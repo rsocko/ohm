@@ -1,12 +1,17 @@
 import tailwindcss from '@tailwindcss/vite';
 import { withPwa } from '@vite-pwa/sveltekit';
+import adapter from '@sveltejs/adapter-node';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
-import svelteConfig from './svelte.config.js';
 
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		withPwa(svelteConfig.kit, {
+		withPwa({
+			preprocess: vitePreprocess(),
+			compilerOptions: { runes: true },
+			adapter: adapter()
+		}, {
 			registerType: 'autoUpdate',
 			injectRegister: false,
 			manifest: {

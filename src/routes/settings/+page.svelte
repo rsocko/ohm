@@ -2,10 +2,10 @@
 	import Icon from '@iconify/svelte';
 	import { onMount, untrack } from 'svelte';
 	import { toast } from 'svelte-sonner';
-	import type { PrinterConfig as LabelPrinterConfig } from '$lib/services/label-printing/types';
-	import EntityPicker from '$lib/components/energy/EntityPicker.svelte';
-	import { dataStore, ensureLoaded, invalidate } from '$lib/stores/data.svelte';
-	import { homeContext } from '$lib/stores/home-context.svelte';
+	import type { PrinterConfig as LabelPrinterConfig } from '#lib/services/label-printing/types.ts';
+	import EntityPicker from '#lib/components/energy/EntityPicker.svelte';
+	import { dataStore, ensureLoaded, invalidate } from '#lib/stores/data.svelte.ts';
+	import { homeContext } from '#lib/stores/home-context.svelte.ts';
 
 	type LlmProvider = 'ollama' | 'openai-compatible';
 
