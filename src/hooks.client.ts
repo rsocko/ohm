@@ -1,6 +1,6 @@
 import { registerSW } from 'virtual:pwa-register';
 
-export const init: import('@sveltejs/kit/hooks').ClientInit = () => {
+export const init = () => {
 	registerSW({
 		immediate: true,
 		onRegisterError(error) {
