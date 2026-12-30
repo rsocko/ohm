@@ -14,5 +14,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
           node-version: "22"
-      - run: npm install --package-lock-only --ignore-scripts '@sveltejs/kit@^3.7.0' '@sveltejs/adapter-auto@^10.0.0' '@sveltejs/adapter-node@^6.0.8'
+      - run: node -e "require('fs').unlinkSync('package-lock.json')"
+      - run: npm install --package-lock-only --ignore-scripts
       - run: node -e "const s = require('fs').readFileSync('package-lock.json').toString('base64'); for (let i = 0; i < s.length; i += 4096) console.log('LOCKFILE_CHUNK ' + s.slice(i, i + 4096));"
