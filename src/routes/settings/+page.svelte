@@ -56,7 +56,7 @@
 		updatedAt: string | null;
 	}
 
-	let { data } = $props<{ data: { printerConfig: PrinterSettingsConfig } }>();
+	let { data }: { data: { printerConfig: PrinterSettingsConfig } } = $props();
 
 	// Per-home integration config: track which home's config is loaded
 	const currentHomeId = $derived(homeContext.selectedHomeId);
@@ -242,7 +242,7 @@
 					tapeWidthMm: Number(printerTapeWidth),
 					labelLengthMm: printerLabelLength === 'continuous' ? 'continuous' : Number(printerLabelLength),
 					dpi: printerDpi,
-					density: Math.min(8, Math.max(1, Math.round(printerDensity))),
+					density: Math.min(8, Math.max(1, Math.round(Number(printerDensity)))),
 					serviceUuid: printerServiceUuid,
 					writeCharUuid: printerWriteCharUuid,
 					chunkSize: Math.max(1, Math.round(printerChunkSize)),
